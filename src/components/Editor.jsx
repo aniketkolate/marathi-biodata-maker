@@ -1,0 +1,67 @@
+import { useT } from '../i18n';
+import { useState } from 'react';
+import { MANTRAS } from '../data/fields';
+import { readPhoto } from '../utils/export';
+export default function Editor({ data, set, editFields }) {
+  const { t, ui } = useT();
+  const [step, setStep] = useState(0);
+  const [error, setError] = useState('');
+  const s = data.sections[step];
+  const key = data.lang;
+  const all = data.sections.flatMap(x => x.fields);
+  const done = Math.round(100 * all.filter(f => f.value.trim()).length / (all.length || 1));
+  const move = (i) => editFields(s.id, l => { const n = [...l]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n; });
+  const onPhoto = async (e, name = 'photo', max, type) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try { set({ [name]: await readPhoto(file, max, type) }); setError(''); }
+    catch { setError('हा फोटो वाचता आला नाही. JPG किंवा PNG निवडा.'); }
+  };
+  return (
+    <div className="card editor">
+      <div className="meter"><span>{t('तुमचा बायोडाटा')} {done}% पूर्ण</span><progress max="100" value={done} /></div>
+      <div className="tabs">{data.sections.map((x, i) => <button key={x.id} aria-pressed={i === step} onClick={() => setStep(i)}>{x[ui]}</button>)}</div>
+      {step === 0 && (
+        <div className="extras">
+          <label className="photo">{data.photo ? <img src={data.photo} alt="निवडलेला फोटो" /> : <span>{t('+ फोटो जोडा')}</span>}
+            <input type="file" accept="image/*" onChange={onPhoto} /></label>
+          <div>
+            <label>{t('शीर्षक')}<input value={data.title} onChange={e => set({ title: e.target.value })} /></label>
+            <label>{t('मंत्र')}<select value={data.mantra} onChange={e => set({ mantra: e.target.value })}>
+              {MANTRAS.map(m => <option key={m} value={m}>{m || t('काहीही नाही')}</option>)}</select></label>
+            {data.photo && <button onClick={() => set({ photo: '' })}>{t('फोटो काढा')}</button>}
+          </div>
+          {data.photo && <label>{t('फोटोचा आकार')}<select value={data.shape} onChange={e => set({ shape: e.target.value })}>
+            <option value="arch">{t('कमान')}</option><option value="circle">{t('गोल')}</option><option value="square">{t('चौकोनी')}</option></select></label>}
+          {[['emblem', t('वरती देवाचे चित्र / लोगो'), 500, 'image/png'], ['bg', t('स्वतःचे बॅकग्राउंड डिझाइन'), 1400, 'image/jpeg']].map(([name, text, max, type]) => (
+            <div className="upload" key={name}>
+              <label>{t(text)}<input type="file" accept="image/*" onChange={e => onPhoto(e, name, max, type)} /></label>
+              {data[name] && <button onClick={() => set({ [name]: '' })}>{t('काढा')}</button>}
+            </div>
+          ))}
+          {error && <p role="alert">{t(error)}</p>}
+        </div>
+      )}
+      <div className="fields">
+        {s.fields.map((f, i) => {
+          const patch = (p) => editFields(s.id, l => l.map(x => x.id === f.id ? { ...x, ...p } : x));
+          return (
+            <div className="field" key={f.id}>
+              <div>
+                <input className="name" aria-label="रकान्याचे नाव" value={f[key]} onChange={e => patch({ [key]: e.target.value })} />
+                {i > 0 && <button aria-label="वर हलवा" onClick={() => move(i)}>↑</button>}
+                <button aria-label="काढा" onClick={() => editFields(s.id, l => l.filter(x => x.id !== f.id))}>✕</button>
+              </div>
+              <input aria-label={f[key]} placeholder={f.sample} value={f.value} onChange={e => patch({ value: e.target.value })} />
+            </div>
+          );
+        })}
+      </div>
+      <div className="steps">
+        <button onClick={() => editFields(s.id, l => [...l, { id: crypto.randomUUID(), mr: 'नवीन रकाना', en: 'New field', value: '' }])}>{t('+ रकाना जोडा')}</button>
+        {step > 0 && <button onClick={() => setStep(step - 1)}>{t('मागे')}</button>}
+        {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1][ui]}</button>}
+      </div>
+    </div>
+  );
+}

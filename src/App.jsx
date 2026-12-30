@@ -1,0 +1,67 @@
+import { useT } from './i18n';
+import { createPortal } from 'react-dom';
+import { useEffect, useRef, useState } from 'react';
+import Editor from './components/Editor';
+import Preview from './components/Preview';
+import { TEMPLATES } from './data/templates';
+import { fresh, withSample, useBiodata } from './hooks/useBiodata';
+import { exportPage } from './utils/export';
+const demo = withSample(fresh());
+const go = (id) => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+export default function App() {
+  const { data, setData, set, editFields } = useBiodata();
+  const { t, ui } = useT();
+  const tr = t;
+  const page = useRef(null);
+  const first = useRef(true);
+  useEffect(() => { if (first.current) first.current = false; else set({ lang: ui }); }, [ui]);
+  const [status, setStatus] = useState('');
+  const [confirming, setConfirming] = useState(false);
+  const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
+  const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
+  const shown = empty ? { ...withSample(data) } : data;
+  const download = async (type) => {
+    setStatus(t('तयार होत आहे…'));
+    try { await exportPage(page.current, type); setStatus(''); }
+    catch { setStatus(t('डाउनलोड झाले नाही. पुन्हा प्रयत्न करा.')); }
+  };
+  return (
+    <>
+      {createPortal(['mor', 'paithani', 'raat'].map(id =>
+        <div key={id}><Preview data={demo} template={TEMPLATES.find(t => t.id === id)} /></div>), document.getElementById('fan'))}
+      <section id="make" className="wrap">
+        <h2>{t('आवडते डिझाइन निवडा')}</h2>
+        <div className="gallery">{TEMPLATES.map(d => (
+          <button key={d.id} aria-pressed={d.id === template.id} onClick={() => set({ template: d.id, accent: '' })}>
+            <div inert=""><Preview data={demo} template={d} /></div>{t(d.name)}
+          </button>))}</div>
+        <h2>{t('तुमची माहिती भरा')}</h2>
+        <div className="work">
+          <div>
+            <Editor data={data} set={set} editFields={editFields} />
+            <div className="tools">
+              <button onClick={() => setData(withSample)}>{t('नमुना भरा')}</button>
+              <button onClick={() => { if (confirming) setData(fresh()); setConfirming(!confirming); }} onBlur={() => setConfirming(false)}>{confirming ? t('नक्की पुसायचे?') : t('सर्व पुसा')}</button>
+              <span>{t('माहिती तुमच्याच डिव्हाइसवर राहते.')}</span>
+            </div>
+          </div>
+          <aside id="preview" className="card">
+            <div className="tools">
+              <label>{t('रंग')} <input type="color" value={data.accent || template.accent} onChange={e => set({ accent: e.target.value })} /></label>
+              <label>{t('अक्षर')} <input type="range" min="13" max="20" value={data.size} onChange={e => set({ size: +e.target.value })} /></label>
+              <label>{t('लेबल')} <select value={data.lang} onChange={e => set({ lang: e.target.value })}><option value="mr">मराठी</option><option value="en">English</option></select></label>
+            </div>
+            <Preview ref={page} data={shown} template={template} />
+            {empty && <p>{t('हा नमुना आहे. माहिती भरल्यावर डाउनलोड सुरू होईल.')}</p>}
+            <div className="tools">
+              <button className="primary" disabled={empty} onClick={() => download('pdf')}>{t('PDF डाउनलोड')}</button>
+              <button className="primary" disabled={empty} onClick={() => download('png')}>{t('इमेज डाउनलोड')}</button>
+              <span role="status">{status}</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <nav className="dock" aria-label="जलद दुवे"><button onClick={() => go('make')}>{t('डिझाइन')}</button><button className="gold" onClick={() => go('preview')}>{t('पहा आणि डाउनलोड करा')}</button></nav>
+    </>
+  );
+}
