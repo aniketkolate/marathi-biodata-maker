@@ -26,6 +26,8 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
             {data.bg && <img className="bg" src={data.bg} alt="" />}
             {art.mark && <img className="mark" src={art.mark} alt="" />}
             {art.top && <img className="top" src={art.top} alt="" />}
+            {art.bottom && <img className="bottom" src={art.bottom} alt="" />}
+            {art.sides && ['l', 'r'].map(s => <img key={s} className={`side-art ${s}`} src={art.sides} alt="" />)}
             {art.corner && ['tl', 'tr', 'bl', 'br'].map(c => <img key={c} className={`corner ${c}`} src={art.corner} alt="" />)}
             <div ref={body} className="content" onLoad={() => setLoaded(n => n + 1)}>
               {data.emblem && <img className="emblem" src={data.emblem} alt="" />}

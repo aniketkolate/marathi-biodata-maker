@@ -24,9 +24,12 @@ export function useT() {
 }
 export function initLanguage() {
   apply();
+  addEventListener('pageshow', () => { lang = read() || 'mr'; apply(); listeners.forEach((l) => l()); });
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
   const marathi = (navigator.languages || [navigator.language]).some((l) => l?.toLowerCase().startsWith('mr'));
-  if (read() || marathi) return;
+  let asked = false;
+  try { asked = !!localStorage.getItem('lang-asked'); localStorage.setItem('lang-asked', '1'); } catch { /* storage blocked */ }
+  if (read() || marathi || asked) return;
   // Suggest rather than switch, so search engines keep seeing the Marathi page
   const bar = document.createElement('aside');
   bar.className = 'lang-bar';
