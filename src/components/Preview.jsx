@@ -4,7 +4,12 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
   const wrap = useRef(null), body = useRef(null);
   const [zoom, setZoom] = useState(0.5);
   const [, setLoaded] = useState(0);
-  const art = ART[template.art]?.(data.accent || template.accent) || {};
+  const art = ART[template.art]?.(template.accent) || {};
+  const pageTop = Number.parseFloat(template.pad || '50px');
+  const portraitTop = 100 - pageTop;
+  const headerStyle = data.photo
+    ? { '--portrait-top': `${portraitTop}px`, minHeight: `${Math.max(132, portraitTop + 112)}px` }
+    : undefined;
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => setZoom(Math.min(1, e.contentRect.width / 794)));
     ro.observe(wrap.current);
@@ -18,14 +23,14 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
     const room = 1123 - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
     if (template.frame === 'classic') { // largest font that fits, so the text uses the full width
       el.style.height = el.style.fontSize = '';
-      let size = Math.round(data.size * 1.2);
+      let size = 19;
       do el.style.fontSize = `${size}px`; while (el.scrollHeight > room && (size -= 0.25) > 11);
     } else el.style.height = el.style.fontSize = '';
     const scale = Math.min(1, room / el.scrollHeight);
     if (template.frame === 'classic' && scale === 1) el.style.height = `${room}px`; // share spare space between sections
     el.style.transform = `scale(${scale})`;
   });
-  const style = { '--paper': template.paper, '--ink': template.ink, '--accent': data.accent || template.accent, fontSize: data.size, padding: template.pad };
+  const style = { '--paper': template.paper, '--ink': template.ink, '--accent': template.accent, fontSize: 16, padding: template.pad };
   const bg = data.bg || template.bg;
   const emblem = template.printed ? '' : data.emblem || template.emblem;
   return (
@@ -40,15 +45,19 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
             {art.sides && ['l', 'r'].map(s => <img key={s} className={`side-art ${s}`} src={art.sides} alt="" />)}
             {art.corner && ['tl', 'tr', 'bl', 'br'].map(c => <img key={c} className={`corner ${c}`} src={art.corner} alt="" />)}
             <div ref={body} className="content" onLoad={() => setLoaded(n => n + 1)}>
-              {emblem && <img className="emblem" src={emblem} alt="" />}
-              {!template.printed && <p className="mantra">{data.mantra}</p>}
-              <h2>{data.title}</h2>
-              {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
+              <div className={`biodata-header${data.photo ? ' has-photo' : ''}`} style={headerStyle}>
+                <div className="biodata-heading">
+                  {emblem && <img className="emblem" src={emblem} alt="" />}
+                  {!template.printed && <p className="mantra">{data.mantra}</p>}
+                  <h2>{data.title}</h2>
+                </div>
+                {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
+              </div>
               {data.sections.map(s => {
                 const filled = s.fields.filter(f => f.value.trim());
                 return filled.length > 0 && (
-                  <section key={s.id} className={s.id}><h3>{s[data.lang]}</h3>
-                    <dl>{filled.map(f => <div key={f.id}><dt>{f[data.lang]}</dt><dd>{f.value}</dd></div>)}</dl>
+                <section key={s.id} className={s.id}><h3>{s.mr}</h3>
+                  <dl>{filled.map(f => <div key={f.id}><dt>{f.mr}</dt><dd>{f.value}</dd></div>)}</dl>
                   </section>
                 );
               })}

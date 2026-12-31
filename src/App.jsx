@@ -10,11 +10,8 @@ const demo = withSample(fresh());
 const go = (id) => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 export default function App() {
   const { data, setData, set, editFields } = useBiodata();
-  const { t, ui } = useT();
-  const tr = t;
+  const { t } = useT();
   const page = useRef(null);
-  const first = useRef(true);
-  useEffect(() => { if (first.current) first.current = false; else set({ lang: ui }); }, [ui]);
   const [status, setStatus] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [viewing, setViewing] = useState(null);
@@ -39,7 +36,7 @@ export default function App() {
     };
   }, [viewing]);
   const selectTemplate = (selected) => {
-    set({ template: selected.id, accent: '' });
+    set({ template: selected.id });
     setViewing(null);
   };
   const download = async (type) => {
@@ -64,11 +61,19 @@ export default function App() {
           <article className={`template-card${d.id === template.id ? ' is-selected' : ''}`} key={d.id}>
             <div className="template-thumb" inert=""><Preview data={demo} template={d} /></div>
             <div className="template-card-info">
+              <h3>{t(d.name)}</h3>
               {d.id === template.id && <span className="selected-label">{t('निवडलेले')}</span>}
             </div>
             <div className="template-actions">
-              <button type="button" className="view-template" onClick={() => setViewing(d)}>{t('पाहा')}</button>
-              <button type="button" className="select-template" aria-pressed={d.id === template.id} onClick={() => selectTemplate(d)}>{t('निवडा')}</button>
+              <button type="button" className="view-template" aria-label={`${t('पाहा')}: ${t(d.name)}`} onClick={() => setViewing(d)}>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s2.9-5 8-5 8 5 8 5-2.9 5-8 5-8-5-8-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
+                <span>{t('पाहा')}</span>
+              </button>
+              <button type="button" className="select-template" aria-pressed={d.id === template.id}
+                aria-label={`${t(d.id === template.id ? 'निवडलेले' : 'निवडा')}: ${t(d.name)}`} onClick={() => selectTemplate(d)}>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>
+                <span>{t(d.id === template.id ? 'निवडलेले' : 'निवडा')}</span>
+              </button>
             </div>
           </article>))}</div>
         <dialog ref={templateDialog} className="template-dialog" aria-label={t('डिझाइन पूर्वावलोकन')}
@@ -102,11 +107,6 @@ export default function App() {
             <div className="preview-heading">
               <div><p className="section-kicker">{t('लाइव्ह पूर्वावलोकन')}</p></div>
               <span className="preview-live"><i />{t('लाइव्ह')}</span>
-            </div>
-            <div className="tools preview-settings">
-              <label>{t('रंग')} <input type="color" value={data.accent || template.accent} onChange={e => set({ accent: e.target.value })} /></label>
-              <label>{t('अक्षर')} <input type="range" min="13" max="20" value={data.size} onChange={e => set({ size: +e.target.value })} /></label>
-              <label>{t('लेबल')} <select value={data.lang} onChange={e => set({ lang: e.target.value })}><option value="mr">मराठी</option><option value="en">English</option></select></label>
             </div>
             <Preview ref={page} data={shown} template={template} />
             {empty && <p className="preview-hint">{t('हा नमुना आहे. माहिती भरल्यावर डाउनलोड सुरू होईल.')}</p>}
