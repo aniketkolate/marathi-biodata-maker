@@ -36,8 +36,10 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
 .view-template{background:transparent;color:var(--brand);border-color:#d8b8cd}
 .select-template{background:var(--brand);color:#fff;border-color:var(--brand)}
 .select-template[aria-pressed=true]{background:#42632c;border-color:#42632c}
-.template-dialog{width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 22px 70px #17091466}
+.template-dialog{width:min(680px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 22px 70px #17091466;overscroll-behavior:contain}
 .template-dialog::backdrop{background:#170914a8;backdrop-filter:blur(3px)}
+html.template-dialog-open,body.template-dialog-open{height:100%;overflow:hidden;overscroll-behavior:none}
+body.template-dialog-open{position:fixed;top:var(--template-dialog-scroll-top);inset-inline:0;width:100%}
 .template-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .template-dialog-heading h2{margin:0}
 .close-dialog{width:42px;height:42px;padding:0;border-radius:50%;font-size:1.7rem;line-height:1}

@@ -5,6 +5,8 @@ import './styles/app.css';
 import './styles/templates.css';
 import './styles/header.css';
 import App from './App';
+import { initMobileMenu } from './utils/mobileMenu';
 import { initLanguage } from './i18n';
 initLanguage();
+initMobileMenu();
 createRoot(document.getElementById('root')).render(<App />);

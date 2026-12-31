@@ -24,8 +24,19 @@ export default function App() {
   const shown = empty ? { ...withSample(data) } : data;
   useEffect(() => {
     const dialog = templateDialog.current;
-    if (viewing && dialog && !dialog.open) dialog.showModal();
-    else if (!viewing && dialog?.open) dialog.close();
+    if (!viewing || !dialog) return;
+    const scrollY = window.scrollY;
+    if (!dialog.open) dialog.showModal();
+    document.documentElement.classList.add('template-dialog-open');
+    document.body.classList.add('template-dialog-open');
+    document.body.style.setProperty('--template-dialog-scroll-top', `-${scrollY}px`);
+    return () => {
+      if (dialog.open) dialog.close();
+      document.documentElement.classList.remove('template-dialog-open');
+      document.body.classList.remove('template-dialog-open');
+      document.body.style.removeProperty('--template-dialog-scroll-top');
+      window.scrollTo(0, scrollY);
+    };
   }, [viewing]);
   const selectTemplate = (selected) => {
     set({ template: selected.id, accent: '' });

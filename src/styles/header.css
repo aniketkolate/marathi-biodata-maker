@@ -10,4 +10,37 @@
 .lang-switch{display:inline-flex;gap:3px;padding:3px;border-radius:30px;border:2px solid #8a1259}
 .lang-switch button{border:0;border-radius:30px;background:transparent;color:#8a1259;padding:3px 13px;font:700 .95rem Mukta,sans-serif;cursor:pointer}
 .lang-switch [aria-pressed=true]{background:#8a1259;color:#fff}
-@media(max-width:860px){.site-header nav{order:3;width:100%}}
+.mobile-menu{display:contents}
+.mobile-menu-heading,.mobile-menu-toggle,.mobile-menu-close{display:none}
+@media(max-width:860px){
+  .site-header{position:relative;z-index:20;flex-wrap:nowrap}
+  .mobile-menu-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:48px;padding:0;border:1px solid #ead9e4;border-radius:14px;background:#fff;color:#7b2057;box-shadow:0 5px 16px #3d093214}
+  .mobile-menu-toggle span{width:20px;height:2px;border-radius:3px;background:currentColor;transition:transform .28s ease,opacity .2s ease}
+  .mobile-menu-toggle:hover{background:#fcf4f8;border-color:#d6b3c9}
+  .mobile-menu{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.4vh,22px);min-height:100vh;min-height:100dvh;padding:max(16px,env(safe-area-inset-top)) clamp(18px,6vw,32px) max(16px,env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:radial-gradient(ellipse at 100% 0%,#8a235e 0,transparent 42%),linear-gradient(145deg,#32102f,#4a0b3c 60%,#250d2b);color:#fff7ed;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-22px) scale(.985);transition:opacity .32s ease,transform .48s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s}
+  .mobile-menu::-webkit-scrollbar{display:none}
+  .mobile-menu::after{position:absolute;right:12px;bottom:12px;width:min(180px,45vw);aspect-ratio:1;border:1px solid #f4b7312e;border-radius:50%;box-shadow:0 0 0 18px #f4b7310a,0 0 0 36px #f4b73108;content:"";pointer-events:none}
+  .mobile-menu.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+  .mobile-menu-heading{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid #ffffff25;font-size:1.08rem;font-weight:700}
+  .mobile-menu-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff55;border-radius:14px;background:#ffffff12;color:#fff;font-size:1.9rem;line-height:1;transition:transform .2s ease,background .2s ease}
+  .mobile-menu-close:hover{transform:rotate(90deg);background:#ffffff24}
+  .mobile-menu .lang-switch{position:relative;z-index:1;align-self:flex-start;border-color:#f4b73188}
+  .mobile-menu .lang-switch button{color:#fff5e7}
+  .mobile-menu .lang-switch [aria-pressed=true]{background:#f4b731;color:#35102f}
+  .site-header .mobile-menu nav{position:relative;z-index:1;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:min(100%,560px);margin:auto auto;white-space:normal}
+  .mobile-menu nav a{padding:clamp(8px,1.5vh,12px) 14px;border:1px solid transparent;border-radius:12px;color:#fff8ee;font-size:clamp(1.08rem,3.8vh,1.4rem);font-weight:600;opacity:0;transform:translateY(12px);transition:background .2s ease,border-color .2s ease,color .2s ease}
+  .mobile-menu nav a:hover,.mobile-menu nav a[aria-current=page]{border-color:#ffffff20;background:#ffffff12;color:#ffdc91}
+  .mobile-menu nav a.nav-cta{margin-bottom:4px;border-color:#f4b731;background:#f4b731;color:#35102f;font-weight:700}
+  .mobile-menu.is-open nav a{animation:mobile-menu-item-in .38s cubic-bezier(.2,.8,.2,1) forwards}
+  .mobile-menu.is-open nav a:nth-child(2){animation-delay:.06s}
+  .mobile-menu.is-open nav a:nth-child(3){animation-delay:.12s}
+  .mobile-menu.is-open nav a:nth-child(4){animation-delay:.18s}
+  .mobile-menu.is-open nav a:nth-child(5){animation-delay:.24s}
+  .mobile-menu.is-open nav a:nth-child(6){animation-delay:.3s}
+  html.mobile-menu-open,body.mobile-menu-open{overflow:hidden}
+}
+@keyframes mobile-menu-item-in{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .mobile-menu,.mobile-menu-toggle span,.mobile-menu-close{transition:none!important}
+  .mobile-menu.is-open nav a{animation:none;opacity:1;transform:none}
+}
