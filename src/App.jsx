@@ -49,7 +49,7 @@ export default function App() {
   };
   return (
     <>
-      {createPortal(['mor', 'paithani', 'raat'].map(id =>
+      {createPortal(['suvarna', 'paithani', 'raat'].map(id =>
         <div key={id}><Preview data={demo} template={TEMPLATES.find(t => t.id === id)} /></div>), document.getElementById('fan'))}
       <section id="make" className="wrap">
         <div className="template-heading">
@@ -64,6 +64,7 @@ export default function App() {
           <article className={`template-card${d.id === template.id ? ' is-selected' : ''}`} key={d.id}>
             <div className="template-thumb" inert=""><Preview data={demo} template={d} /></div>
             <div className="template-card-info">
+              <h3>{t(d.name)}</h3>
               {d.id === template.id && <span className="selected-label">{t('निवडलेले')}</span>}
             </div>
             <div className="template-actions">
@@ -71,12 +72,12 @@ export default function App() {
               <button type="button" className="select-template" aria-pressed={d.id === template.id} onClick={() => selectTemplate(d)}>{t('निवडा')}</button>
             </div>
           </article>))}</div>
-        <dialog ref={templateDialog} className="template-dialog" aria-label={t('डिझाइन पूर्वावलोकन')}
+        <dialog ref={templateDialog} className="template-dialog" aria-label={viewing ? t(viewing.name) : undefined}
           onCancel={() => setViewing(null)} onClose={() => setViewing(null)}
           onClick={e => { if (e.target === e.currentTarget) setViewing(null); }}>
           {viewing && <>
             <div className="template-dialog-heading">
-              <div><p className="template-eyebrow">{t('डिझाइन पूर्वावलोकन')}</p></div>
+              <div><p className="template-eyebrow">{t('डिझाइन पूर्वावलोकन')}</p><h2>{t(viewing.name)}</h2></div>
               <button type="button" className="close-dialog" aria-label={t('बंद करा')} onClick={() => setViewing(null)}>×</button>
             </div>
             <div className="template-dialog-preview"><Preview data={demo} template={viewing} /></div>
@@ -100,7 +101,7 @@ export default function App() {
           </div>
           <aside id="preview" className="card preview-panel">
             <div className="preview-heading">
-              <div><p className="section-kicker">{t('लाइव्ह पूर्वावलोकन')}</p></div>
+              <div><p className="section-kicker">{t('लाइव्ह पूर्वावलोकन')}</p><h3>{t(template.name)}</h3></div>
               <span className="preview-live"><i />{t('लाइव्ह')}</span>
             </div>
             <div className="tools preview-settings">

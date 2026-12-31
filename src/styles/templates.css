@@ -35,3 +35,16 @@ dl{margin:0}dl div{display:grid;grid-template-columns:36% 1fr;gap:12px}dt{font-w
 .page img.bottom{width:700px;left:47px;bottom:24px}
 .page img.side-art{top:40px;width:40px;height:1043px;left:24px;object-fit:cover}.page img.side-art.r{left:auto;right:24px}
 .page.art.bot{padding-bottom:145px}
+/* Picture templates: centred headings, aligned colons, centred contact */
+.classic .content{line-height:1.4}
+.page.classic .content h2{font-size:1.5em;margin-bottom:8px}
+.page.classic .content h3{background:none;color:var(--accent);text-align:center;font-size:1.3em;padding:0;margin:8px 0 4px}
+.classic dt{display:flex;justify-content:space-between;gap:6px;font-weight:500}.classic dd{font-weight:500}
+.classic dt::after{content:':'}
+.classic section.contact{text-align:center}
+.classic .contact dl div{display:block}.classic .contact dt{display:inline}.classic .contact dt::after{content:' : '}.classic .contact dd{display:inline}
+.classic .content{display:flex;flex-direction:column;line-height:1.45}
+.classic .content>*{flex-shrink:0}
+.classic section{margin-block:auto;padding-top:4px}
+.classic dl div{grid-template-columns:38% 1fr;gap:14px}
+.page.classic .content img.emblem{height:76px}
