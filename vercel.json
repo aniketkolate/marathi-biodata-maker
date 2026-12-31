@@ -3,24 +3,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
-  "redirects": [
-    {
-      "source": "/(.*)",
-      "has": [
-        { "type": "host", "value": "freemarathibiodatamaker.vercel.app" }
-      ],
-      "destination": "https://freemarathibiodatamaker.in/$1",
-      "permanent": true
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        { "type": "host", "value": "www.freemarathibiodatamaker.in" }
-      ],
-      "destination": "https://freemarathibiodatamaker.in/$1",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

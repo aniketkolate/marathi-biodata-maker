@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, appendFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-const SITE = 'https://freemarathibiodatamaker.in';
+const SITE = 'https://freemarathibiodatamaker.vercel.app';
 const table = (rows) => `<table>${rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table>`;
 import { POSTS } from './blog.js';
 import AboutPage from '../src/pages/AboutPage.js';
@@ -21,7 +21,7 @@ export const PAGES = [
     desc: 'मराठी लग्न बायोडाटा बनवण्याच्या सोप्या पायऱ्या, आवश्यक माहिती आणि टाळायच्या चुका.', h1: 'लग्नाचा बायोडाटा कसा बनवावा?',
     body: renderPage(GuidesPage) },
 ];
-const MAIL = 'contact@freemarathibiodatamaker.in';
+const MAIL = 'contact@freemarathibiodatamaker.vercel.app';
 const info = (slug, h1, desc, body) => ({ slug, h1, desc, body, title: `${h1} | Free Marathi Biodata Maker` });
 PAGES.push(
   info('about', 'आमच्याविषयी (About Us)', 'मोफत मराठी बायोडाटा मेकरबद्दल माहिती.', renderPage(AboutPage)),
@@ -32,7 +32,7 @@ PAGES.push(
 );
 PAGES.push(info('blog', 'मराठी बायोडाटा ब्लॉग', 'Marathi biodata maker, लग्न बायोडाटा फॉरमॅट आणि पत्रिका माहितीवरील लेख.', renderPage(BlogPage, { posts: POSTS })), ...POSTS);
 const EN = { about: 'About Us', contact: 'Contact Us', 'privacy-policy': 'Privacy Policy', terms: 'Terms of Use', disclaimer: 'Disclaimer', blog: 'Marathi biodata blog', 'marathi-biodata-format-for-boy': 'Biodata format for boys', 'marathi-biodata-format-for-girl': 'Biodata format for girls', 'how-to-make-marathi-biodata': 'How to make a Marathi biodata' };
-const BODY = { about: 'This website helps families make a neat Marathi marriage biodata for free, without signing up.', contact: 'Email suggestions or problems to contact@freemarathibiodatamaker.in. Please do not send your biodata.', disclaimer: 'We only help you format a biodata. We are not a matchmaking service and do not verify anyone’s information.' };
+const BODY = { about: 'This website helps families make a neat Marathi marriage biodata for free, without signing up.', contact: 'Email suggestions or problems to contact@freemarathibiodatamaker.vercel.app. Please do not send your biodata.', disclaimer: 'We only help you format a biodata. We are not a matchmaking service and do not verify anyone’s information.' };
 for (const p of PAGES) { p.en ??= EN[p.slug]; if (BODY[p.slug]) p.body = `<div data-en="<p>${BODY[p.slug]}</p>">${p.body}</div>`; }
 const shell = (re) => readFileSync('index.html', 'utf8').match(re)[0];
 const header = shell(/<header class="site-header">[\s\S]*?<\/header>/);
