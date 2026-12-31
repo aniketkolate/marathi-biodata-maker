@@ -19,8 +19,17 @@ export default function Editor({ data, set, editFields }) {
   };
   return (
     <div className="card editor">
-      <div className="meter"><span>{t('तुमचा बायोडाटा')} {done}% पूर्ण</span><progress max="100" value={done} /></div>
-      <div className="tabs">{data.sections.map((x, i) => <button key={x.id} aria-pressed={i === step} onClick={() => setStep(i)}>{x[ui]}</button>)}</div>
+      <div className="editor-heading">
+        <div><p className="section-kicker">{t('बायोडाटा तयार करा')}</p><h3>{s[ui]}</h3><p>{t('माहिती भरा आणि बदल लगेच पाहा.')}</p></div>
+        <span className="step-count">{step + 1} / {data.sections.length}</span>
+      </div>
+      <div className="meter">
+        <div><span>{t('तुमचा बायोडाटा')} {done}% {t('पूर्ण')}</span><strong>{done}%</strong></div>
+        <progress max="100" value={done} />
+      </div>
+      <div className="tabs">{data.sections.map((x, i) => <button key={x.id} aria-pressed={i === step} onClick={() => setStep(i)}>
+        <span className="tab-number">0{i + 1}</span><span>{x[ui]}</span>
+      </button>)}</div>
       {step === 0 && (
         <div className="extras">
           <label className="photo">{data.photo ? <img src={data.photo} alt="निवडलेला फोटो" /> : <span>{t('+ फोटो जोडा')}</span>}
@@ -47,12 +56,14 @@ export default function Editor({ data, set, editFields }) {
           const patch = (p) => editFields(s.id, l => l.map(x => x.id === f.id ? { ...x, ...p } : x));
           return (
             <div className="field" key={f.id}>
-              <div>
+              <div className="field-head">
                 <input className="name" aria-label="रकान्याचे नाव" value={f[key]} onChange={e => patch({ [key]: e.target.value })} />
-                {i > 0 && <button aria-label="वर हलवा" onClick={() => move(i)}>↑</button>}
-                <button aria-label="काढा" onClick={() => editFields(s.id, l => l.filter(x => x.id !== f.id))}>✕</button>
+                <div className="field-actions">
+                  {i > 0 && <button aria-label="वर हलवा" title="वर हलवा" onClick={() => move(i)}>↑</button>}
+                  <button aria-label="काढा" title="काढा" onClick={() => editFields(s.id, l => l.filter(x => x.id !== f.id))}>✕</button>
+                </div>
               </div>
-              <input aria-label={f[key]} placeholder={f.sample} value={f.value} onChange={e => patch({ value: e.target.value })} />
+              <input className="field-value" aria-label={f[key]} placeholder={f.sample} value={f.value} onChange={e => patch({ value: e.target.value })} />
             </div>
           );
         })}

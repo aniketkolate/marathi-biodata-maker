@@ -76,25 +76,31 @@ export default function App() {
             </div>
           </>}
         </dialog>
-        <h2>{t('तुमची माहिती भरा')}</h2>
+        <div className="workspace-heading">
+          <div><p className="template-eyebrow">{t('तुमच्या खास दिवसासाठी')}</p><h2>{t('तुमची माहिती भरा')}</h2></div>
+          <p>{t('माहिती तुमच्याच डिव्हाइसवर राहते.')}</p>
+        </div>
         <div className="work">
           <div>
             <Editor data={data} set={set} editFields={editFields} />
             <div className="tools">
               <button onClick={() => setData(withSample)}>{t('नमुना भरा')}</button>
               <button onClick={() => { if (confirming) setData(fresh()); setConfirming(!confirming); }} onBlur={() => setConfirming(false)}>{confirming ? t('नक्की पुसायचे?') : t('सर्व पुसा')}</button>
-              <span>{t('माहिती तुमच्याच डिव्हाइसवर राहते.')}</span>
             </div>
           </div>
-          <aside id="preview" className="card">
-            <div className="tools">
+          <aside id="preview" className="card preview-panel">
+            <div className="preview-heading">
+              <div><p className="section-kicker">{t('लाइव्ह पूर्वावलोकन')}</p><h3>{t(template.name)}</h3></div>
+              <span className="preview-live"><i />{t('लाइव्ह')}</span>
+            </div>
+            <div className="tools preview-settings">
               <label>{t('रंग')} <input type="color" value={data.accent || template.accent} onChange={e => set({ accent: e.target.value })} /></label>
               <label>{t('अक्षर')} <input type="range" min="13" max="20" value={data.size} onChange={e => set({ size: +e.target.value })} /></label>
               <label>{t('लेबल')} <select value={data.lang} onChange={e => set({ lang: e.target.value })}><option value="mr">मराठी</option><option value="en">English</option></select></label>
             </div>
             <Preview ref={page} data={shown} template={template} />
-            {empty && <p>{t('हा नमुना आहे. माहिती भरल्यावर डाउनलोड सुरू होईल.')}</p>}
-            <div className="tools">
+            {empty && <p className="preview-hint">{t('हा नमुना आहे. माहिती भरल्यावर डाउनलोड सुरू होईल.')}</p>}
+            <div className="tools download-actions">
               <button className="primary" disabled={empty} onClick={() => download('pdf')}>{t('PDF डाउनलोड')}</button>
               <button className="primary" disabled={empty} onClick={() => download('png')}>{t('इमेज डाउनलोड')}</button>
               <span role="status">{status}</span>

@@ -70,3 +70,64 @@ aside{position:sticky;top:8px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px;z-index:20}.demo-page{display:none}.demo-page:target{display:block}
 .lang-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px;background:var(--gold);color:#3a0a2c}
 html:lang(mr) .en-only{display:none}
+.workspace-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:36px 0 16px}
+.workspace-heading h2{margin:0;color:#3d2035}
+.workspace-heading>p{margin:0 0 4px;color:#786b74;font-size:.95rem}
+.work{gap:24px}
+.editor,.preview-panel{border:1px solid #e8e1da;border-radius:22px;background:#fff;box-shadow:0 12px 36px #3420360d;padding:24px}
+.editor{border-top:1px solid #e8e1da}
+.editor-heading,.preview-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.editor-heading h3,.preview-heading h3{margin:0;color:#352434;font-size:1.45rem;line-height:1.25}
+.editor-heading>div>p:last-child{margin:4px 0 0;color:#827681;font-size:.92rem}
+.section-kicker{margin:0 0 4px;color:#9a6a2d;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.step-count{display:grid;place-items:center;min-width:50px;height:50px;border:1px solid #f0dfc5;border-radius:16px;background:#fff8ed;color:#7a4c18;font-weight:700}
+.meter{padding:14px 16px;border:1px solid #eee6de;border-radius:14px;background:#fcfaf7}
+.meter>div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;font-weight:600}
+.meter strong{color:var(--brand);font-size:.84rem}
+.meter progress{display:block;width:100%;height:7px;margin-top:8px;overflow:hidden;border:0;border-radius:999px;background:#eee7e2;accent-color:var(--brand)}
+.meter progress::-webkit-progress-bar{border-radius:999px;background:#eee7e2}
+.meter progress::-webkit-progress-value{border-radius:999px;background:linear-gradient(90deg,#9b316b,#d7a84a)}
+.meter progress::-moz-progress-bar{border-radius:999px;background:linear-gradient(90deg,#9b316b,#d7a84a)}
+.tabs{gap:8px;margin:14px 0 20px}
+.tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #ebe4de;border-radius:12px;background:#fff;color:#655965;font-size:.92rem;font-weight:600;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.tabs button .tab-number{color:#a9909f;font-size:.72rem;font-weight:700}
+.tabs [aria-pressed=true]{border-color:#7b2057;background:#7b2057;color:#fff;box-shadow:0 5px 12px #7b205726}
+.tabs [aria-pressed=true] .tab-number{color:#f3c98c}
+.extras{padding:16px;border:1px solid #eee7e0;border-radius:16px;background:#fdfbf8}
+.extras label:not(.photo){gap:6px;color:#655965;font-size:.88rem;font-weight:600}
+.extras input,.extras select{width:100%;min-height:44px;border:1px solid #e5ddd6;border-radius:10px;background:#fff}
+.photo{background:#fffaf2;color:#7b2057}
+.field{min-width:0;padding:12px;border:1px solid #eee7e0;border-radius:13px;background:#fff;transition:border-color .18s,box-shadow .18s}
+.field:focus-within{border-color:#c287a9;box-shadow:0 0 0 3px #8a125910}
+.field-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.field .name{color:#574452;font-size:.91rem}
+.field-actions{display:flex;flex:0 0 auto;gap:3px}
+.field .field-actions button{display:grid;place-items:center;width:27px;height:27px;padding:0;border:1px solid transparent;border-radius:8px;color:#887986;opacity:1}
+.field .field-actions button:hover{border-color:#eee1e9;background:#fbf4f8;color:var(--brand)}
+.field input.field-value{min-height:43px;padding:9px 11px;border:1px solid #e9e3dd;border-radius:9px;background:#fcfbf9;font-size:.98rem}
+.field input.field-value::placeholder{color:#b4aab2}
+.steps{margin-top:16px}
+.steps button{min-height:42px;border-radius:11px;font-size:.91rem;font-weight:600}
+.steps button:first-child{border-color:#e8d8e2;background:#fcf7fa;color:var(--brand)}
+.steps .primary{margin-left:auto;background:#7b2057;border-color:#7b2057}
+.tools{gap:10px}
+.tools button{min-height:40px}
+.tools>span{color:#7d727b;font-size:.84rem}
+.preview-panel{padding:20px;overflow:hidden}
+.preview-heading{margin-bottom:14px}
+.preview-heading h3{font-size:1.2rem}
+.preview-live{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #dcebdd;border-radius:999px;background:#f4faf3;color:#4f7450;font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.preview-live i{width:7px;height:7px;border-radius:50%;background:#57a55a;box-shadow:0 0 0 3px #57a55a20}
+.preview-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:10px;border:1px solid #eee7e0;border-radius:14px;background:#fcfaf7}
+.preview-settings label{display:grid;gap:5px;min-width:0;color:#6e626d;font-size:.78rem;font-weight:600}
+.preview-settings input[type=color]{width:100%;height:36px;min-height:36px;padding:3px;border-radius:8px}
+.preview-settings input[type=range]{width:100%;padding:0;accent-color:var(--brand)}
+.preview-settings select{width:100%;min-height:36px;padding:5px 8px;border-color:#e5ddd6;border-radius:8px;background:#fff;font-size:.83rem}
+.preview-panel>.preview{display:flex;justify-content:center;min-width:0;padding:14px;border:1px solid #ece5de;border-radius:16px;background:linear-gradient(145deg,#f9f4ed,#f2edf1)}
+.preview-hint{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff8e9;color:#75582a;font-size:.88rem}
+.download-actions{margin-top:14px}
+.download-actions button{flex:1;min-height:46px;border-radius:12px;font-size:.93rem}
+.download-actions .primary{background:#7b2057;border-color:#7b2057}
+.download-actions [role=status]{width:100%;color:#9a3650;font-size:.88rem}
+@media(max-width:860px){.workspace-heading{align-items:flex-start;flex-direction:column;gap:6px;margin-top:26px}.editor,.preview-panel{padding:18px}}
+@media(max-width:560px){.workspace-heading{margin-top:22px}.editor,.preview-panel{padding:14px;border-radius:18px}.editor-heading{align-items:flex-start}.editor-heading h3{font-size:1.25rem}.tabs button{justify-content:flex-start;padding-inline:9px;font-size:.82rem}.fields{grid-template-columns:1fr;gap:9px}.extras{padding:12px}.preview-panel{position:static}.preview-settings{gap:6px;padding:8px}.preview-settings label{font-size:.72rem}.preview-panel>.preview{padding:8px}.download-actions{gap:7px}.download-actions button{font-size:.83rem;padding-inline:8px}}
