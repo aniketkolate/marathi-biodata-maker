@@ -2,7 +2,7 @@
 
 Create professional, traditional, and modern Marathi marriage biodata online for free — with instant PDF download, mobile-friendly editing, and ready-to-use templates. No sign-up required.
 
-👉 **Live Demo:** [Free Marathi Biodata Maker](https://freemarathibiodatamaker.vercel.app/)
+👉 **Live Demo:** [Free Marathi Biodata Maker](https://freemarathibiodatamaker.in/)
 
 ---
 
@@ -28,7 +28,7 @@ Create professional, traditional, and modern Marathi marriage biodata online for
 
 ## 🚀 How to Use
 
-1. Open [freemarathibiodatamaker.vercel.app](https://freemarathibiodatamaker.vercel.app/).
+1. Open [freemarathibiodatamaker.in](https://freemarathibiodatamaker.in/).
 2. Pick a Marathi biodata template that suits your style.
 3. Fill in your details (Personal Info, Education, Career, Family Background, Contact Info).
 4. *(Optional)* Upload your photograph and add religious header text (e.g., *|| श्री गणेशाय नमः ||*).
