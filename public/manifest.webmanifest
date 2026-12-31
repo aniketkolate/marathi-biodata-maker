@@ -1,0 +1,10 @@
+{
+  "name": "Free Marathi Biodata Maker",
+  "short_name": "Marathi Biodata",
+  "description": "Create and download Marathi marriage biodata as PDF or image.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff6e6",
+  "theme_color": "#8a1259",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

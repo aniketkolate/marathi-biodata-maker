@@ -3,4 +3,7 @@ dist/
 demo/
 public/*
 !public/og-image.svg
+!public/og-image.png
+!public/apple-touch-icon.png
+!public/manifest.webmanifest
 .vercel/
