@@ -17,9 +17,20 @@ export default function App() {
   useEffect(() => { if (first.current) first.current = false; else set({ lang: ui }); }, [ui]);
   const [status, setStatus] = useState('');
   const [confirming, setConfirming] = useState(false);
+  const [viewing, setViewing] = useState(null);
+  const templateDialog = useRef(null);
   const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
   const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
   const shown = empty ? { ...withSample(data) } : data;
+  useEffect(() => {
+    const dialog = templateDialog.current;
+    if (viewing && dialog && !dialog.open) dialog.showModal();
+    else if (!viewing && dialog?.open) dialog.close();
+  }, [viewing]);
+  const selectTemplate = (selected) => {
+    set({ template: selected.id, accent: '' });
+    setViewing(null);
+  };
   const download = async (type) => {
     setStatus(t('तयार होत आहे…'));
     try { await exportPage(page.current, type); setStatus(''); }
@@ -30,11 +41,41 @@ export default function App() {
       {createPortal(['mor', 'paithani', 'raat'].map(id =>
         <div key={id}><Preview data={demo} template={TEMPLATES.find(t => t.id === id)} /></div>), document.getElementById('fan'))}
       <section id="make" className="wrap">
-        <h2>{t('आवडते डिझाइन निवडा')}</h2>
+        <div className="template-heading">
+          <div>
+            <p className="template-eyebrow">{t('तुमच्या खास दिवसासाठी')}</p>
+            <h2>{t('आवडते डिझाइन निवडा')}</h2>
+            <p>{t('प्रत्येक डिझाइन पाहा आणि तुमच्या आवडीचे निवडा.')}</p>
+          </div>
+          <span className="template-count">{TEMPLATES.length} {t('सुंदर डिझाइन्स')}</span>
+        </div>
         <div className="gallery">{TEMPLATES.map(d => (
-          <button key={d.id} aria-pressed={d.id === template.id} onClick={() => set({ template: d.id, accent: '' })}>
-            <div inert=""><Preview data={demo} template={d} /></div>{t(d.name)}
-          </button>))}</div>
+          <article className={`template-card${d.id === template.id ? ' is-selected' : ''}`} key={d.id}>
+            <div className="template-thumb" inert=""><Preview data={demo} template={d} /></div>
+            <div className="template-card-info">
+              <h3>{t(d.name)}</h3>
+              {d.id === template.id && <span className="selected-label">{t('निवडलेले')}</span>}
+            </div>
+            <div className="template-actions">
+              <button type="button" className="view-template" onClick={() => setViewing(d)}>{t('पाहा')}</button>
+              <button type="button" className="select-template" aria-pressed={d.id === template.id} onClick={() => selectTemplate(d)}>{t('निवडा')}</button>
+            </div>
+          </article>))}</div>
+        <dialog ref={templateDialog} className="template-dialog" aria-label={viewing ? t(viewing.name) : undefined}
+          onCancel={() => setViewing(null)} onClose={() => setViewing(null)}
+          onClick={e => { if (e.target === e.currentTarget) setViewing(null); }}>
+          {viewing && <>
+            <div className="template-dialog-heading">
+              <div><p className="template-eyebrow">{t('डिझाइन पूर्वावलोकन')}</p><h2>{t(viewing.name)}</h2></div>
+              <button type="button" className="close-dialog" aria-label={t('बंद करा')} onClick={() => setViewing(null)}>×</button>
+            </div>
+            <div className="template-dialog-preview"><Preview data={demo} template={viewing} /></div>
+            <div className="template-dialog-actions">
+              <button type="button" className="view-template" onClick={() => setViewing(null)}>{t('परत जा')}</button>
+              <button type="button" className="select-template" onClick={() => selectTemplate(viewing)}>{t('निवडा')}</button>
+            </div>
+          </>}
+        </dialog>
         <h2>{t('तुमची माहिती भरा')}</h2>
         <div className="work">
           <div>

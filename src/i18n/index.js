@@ -3,7 +3,7 @@ import en from './en.json';
 const KEY = 'site-lang';
 const listeners = new Set();
 const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-let lang = read() || 'mr';
+let lang = read() || 'en';
 function apply() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-en]').forEach((el) => {
@@ -23,17 +23,10 @@ export function useT() {
   return { ui, t: (mr) => (ui === 'en' && en[mr]) || mr };
 }
 export function initLanguage() {
+  if (!read()) {
+    try { localStorage.setItem(KEY, 'en'); } catch { /* storage blocked */ }
+  }
   apply();
-  addEventListener('pageshow', () => { lang = read() || 'mr'; apply(); listeners.forEach((l) => l()); });
+  addEventListener('pageshow', () => { lang = read() || 'en'; apply(); listeners.forEach((l) => l()); });
   document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  const marathi = (navigator.languages || [navigator.language]).some((l) => l?.toLowerCase().startsWith('mr'));
-  let asked = false;
-  try { asked = !!localStorage.getItem('lang-asked'); localStorage.setItem('lang-asked', '1'); } catch { /* storage blocked */ }
-  if (read() || marathi || asked) return;
-  // Suggest rather than switch, so search engines keep seeing the Marathi page
-  const bar = document.createElement('aside');
-  bar.className = 'lang-bar';
-  bar.innerHTML = '<span lang="en">Would you like this site in English?</span><button data-l="en">View in English</button><button data-l="mr">मराठीत पहा</button>';
-  bar.addEventListener('click', (e) => { if (e.target.dataset.l) { setLang(e.target.dataset.l); bar.remove(); } });
-  document.body.prepend(bar);
 }

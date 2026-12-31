@@ -34,7 +34,7 @@ export default function Editor({ data, set, editFields }) {
           {data.photo && <label>{t('फोटोचा आकार')}<select value={data.shape} onChange={e => set({ shape: e.target.value })}>
             <option value="arch">{t('कमान')}</option><option value="circle">{t('गोल')}</option><option value="square">{t('चौकोनी')}</option></select></label>}
           {[['emblem', t('वरती देवाचे चित्र / लोगो'), 500, 'image/png'], ['bg', t('स्वतःचे बॅकग्राउंड डिझाइन'), 1400, 'image/jpeg']].map(([name, text, max, type]) => (
-            <div className="upload" key={name}>
+            <div className={`upload${name === 'emblem' ? ' upload-full' : ''}`} key={name}>
               <label>{t(text)}<input type="file" accept="image/*" onChange={e => onPhoto(e, name, max, type)} /></label>
               {data[name] && <button onClick={() => set({ [name]: '' })}>{t('काढा')}</button>}
             </div>
