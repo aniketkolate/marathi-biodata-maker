@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fff6e6"/>
+  <rect x="0" y="0" width="1200" height="20" fill="#f4b731"/>
+  <circle cx="1020" cy="315" r="230" fill="#8a1259" opacity=".08"/>
+  <g transform="translate(90 80)">
+    <rect width="450" height="470" rx="24" fill="#fff" stroke="#e8cfa8" stroke-width="8"/>
+    <rect x="28" y="28" width="394" height="414" rx="12" fill="#fffaf2" stroke="#b4470b" stroke-width="3"/>
+    <text x="225" y="105" text-anchor="middle" font-family="Mukta, sans-serif" font-size="34" fill="#8a1259">॥ श्री गणेशाय नमः ॥</text>
+    <text x="225" y="180" text-anchor="middle" font-family="Mukta, sans-serif" font-size="46" font-weight="700" fill="#431327">लग्नाचा बायोडाटा</text>
+    <line x1="80" y1="225" x2="370" y2="225" stroke="#b4470b" stroke-width="3"/>
+    <text x="225" y="290" text-anchor="middle" font-family="Mukta, sans-serif" font-size="32" fill="#431327">नाव  •  शिक्षण  •  नोकरी</text>
+    <text x="225" y="350" text-anchor="middle" font-family="Mukta, sans-serif" font-size="32" fill="#431327">कौटुंबिक माहिती  •  फोटो</text>
+  </g>
+  <g transform="translate(620 155)">
+    <text x="0" y="0" font-family="Mukta, sans-serif" font-size="72" font-weight="700" fill="#8a1259">मोफत मराठी</text>
+    <text x="0" y="90" font-family="Mukta, sans-serif" font-size="72" font-weight="700" fill="#8a1259">बायोडाटा मेकर</text>
+    <text x="0" y="155" font-family="Mukta, sans-serif" font-size="34" fill="#431327">PDF व इमेजमध्ये डाउनलोड करा</text>
+  </g>
+</svg>

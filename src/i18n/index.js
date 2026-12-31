@@ -3,7 +3,7 @@ import en from './en.json';
 const KEY = 'site-lang';
 const listeners = new Set();
 const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-let lang = read() || 'en';
+let lang = read() || 'mr';
 function apply() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-en]').forEach((el) => {
@@ -24,7 +24,7 @@ export function useT() {
 }
 export function initLanguage() {
   if (!read()) {
-    try { localStorage.setItem(KEY, 'en'); } catch { /* storage blocked */ }
+    try { localStorage.setItem(KEY, 'mr'); } catch { /* storage blocked */ }
   }
   apply();
   addEventListener('pageshow', () => { lang = read() || 'en'; apply(); listeners.forEach((l) => l()); });
