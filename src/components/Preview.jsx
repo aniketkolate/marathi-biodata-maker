@@ -1,7 +1,7 @@
 import { ART } from '../data/art';
-import { marathiSampleValue, marathiTitle } from '../data/fields';
-import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
-const Preview = forwardRef(function Preview({ data, template }, pageRef) {
+import { marathiTitle } from '../data/fields';
+import { forwardRef, memo, useLayoutEffect, useRef, useState } from 'react';
+const Preview = memo(forwardRef(function Preview({ data, template }, pageRef) {
   const wrap = useRef(null), body = useRef(null);
   const [zoom, setZoom] = useState(0.5);
   const [, setLoaded] = useState(0);
@@ -56,10 +56,10 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
                 {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
               </div>
               {data.sections.map(s => {
-                const filled = s.fields.filter(f => !f.hidden && f.value.trim());
-                return filled.length > 0 && (
+                const visible = s.fields.filter(f => !f.hidden);
+                return visible.length > 0 && (
                 <section key={s.id} className={s.id}><h3>{s.mr}</h3>
-                  <dl>{filled.map(f => <div key={f.id}><dt>{f.mr}</dt><dd>{marathiSampleValue(f)}</dd></div>)}</dl>
+                  <dl>{visible.map(f => <div key={f.id}><dt>{f.mr}</dt><dd>{f.value}</dd></div>)}</dl>
                   </section>
                 );
               })}
@@ -69,5 +69,5 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
       </div>
     </div>
   );
-});
+}));
 export default Preview;

@@ -1,5 +1,5 @@
 import { useT } from './i18n';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import Editor from './components/Editor';
 import Preview from './components/Preview';
@@ -10,6 +10,7 @@ const demo = withSample(fresh());
 const go = (id) => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 export default function App() {
   const { data, setData, set, editFields } = useBiodata();
+  const [previewData, setPreviewData] = useState(data);
   const { t } = useT();
   const page = useRef(null);
   const [status, setStatus] = useState('');
@@ -20,7 +21,10 @@ export default function App() {
   const templateDialog = useRef(null);
   const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
   const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
-  const shown = empty ? { ...withSample(data) } : data;
+  useEffect(() => {
+    const timer = setTimeout(() => setPreviewData(data), 350);
+    return () => clearTimeout(timer);
+  }, [data]);
   useEffect(() => {
     const dialog = templateDialog.current;
     if (!viewing || !dialog) return;
@@ -50,6 +54,7 @@ export default function App() {
   };
   const download = async (type) => {
     setStatus(t('तयार होत आहे…'));
+    flushSync(() => setPreviewData(data));
     try { await exportPage(page.current, type); setStatus(''); }
     catch { setStatus(t('डाउनलोड झाले नाही. पुन्हा प्रयत्न करा.')); }
   };
@@ -122,7 +127,7 @@ export default function App() {
               <div><p className="section-kicker">{t('लाइव्ह पूर्वावलोकन')}</p></div>
               <span className="preview-live"><i />{t('लाइव्ह')}</span>
             </div>
-            <Preview ref={page} data={shown} template={template} />
+            <Preview ref={page} data={previewData} template={template} />
             {empty && <p className="preview-hint">{t('हा नमुना आहे. माहिती भरल्यावर डाउनलोड सुरू होईल.')}</p>}
             <div className="tools download-actions">
               <button className="primary" disabled={empty} onClick={() => download('pdf')}>{t('PDF डाउनलोड')}</button>
