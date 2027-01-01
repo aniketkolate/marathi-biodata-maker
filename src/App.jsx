@@ -119,7 +119,7 @@ export default function App() {
             <Editor data={data} set={set} editFields={editFields} />
             <div className="tools">
               <button onClick={() => setData(withSample)}>{t('नमुना भरा')}</button>
-              <button onClick={() => { if (confirming) setData(fresh()); setConfirming(!confirming); }} onBlur={() => setConfirming(false)}>{confirming ? t('नक्की पुसायचे?') : t('सर्व पुसा')}</button>
+              <button onClick={() => { if (confirming) setData({ ...fresh(), template: data.template }); setConfirming(!confirming); }} onBlur={() => setConfirming(false)}>{confirming ? t('नक्की पुसायचे?') : t('सर्व पुसा')}</button>
             </div>
           </div>
           <aside id="preview" className="card preview-panel">
