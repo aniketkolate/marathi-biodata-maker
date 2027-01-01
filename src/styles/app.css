@@ -57,7 +57,7 @@ body.template-dialog-open{position:fixed;top:var(--template-dialog-scroll-top);i
 .close-dialog{width:42px;height:42px;padding:0;border-radius:50%;font-size:1.7rem;line-height:1}
 .template-dialog-preview{width:min(100%,480px);margin:0 auto}
 .template-dialog-preview .preview{width:100%}
-.template-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.template-dialog-actions{display:flex;justify-content:center;gap:16px;margin-top:16px}
 .template-dialog-actions button{min-width:130px;padding:9px 14px}
 .gallery [inert]{pointer-events:none}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.work>*{min-width:0}
