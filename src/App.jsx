@@ -53,7 +53,7 @@ export default function App() {
   };
   return (
     <>
-      {createPortal(['suvarna', 'shahi', 'raat'].map(id =>
+      {createPortal(['samai', 'kamalpushpa', 'vakratunda'].map(id =>
         <div key={id}><Preview data={demo} template={TEMPLATES.find(t => t.id === id)} /></div>), document.getElementById('fan'))}
       <section id="make" className="wrap">
         <div className="template-heading">
