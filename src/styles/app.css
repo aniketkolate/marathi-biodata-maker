@@ -72,6 +72,14 @@ aside{position:sticky;top:8px}
 .dock{display:flex;gap:8px;position:sticky;bottom:0;z-index:5;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}.dock .gold{flex:1}}
 @media(max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.template-heading{align-items:flex-start;padding:16px;flex-direction:column}.template-count{font-size:.9rem}.template-card-info{align-items:flex-start;flex-direction:column;gap:0}.template-dialog{padding:14px}}
 @media(max-width:360px){.gallery{grid-template-columns:1fr}.template-card-info{align-items:center;flex-direction:row}}
+@media(max-width:560px){
+  .hero .wrap>.fan{grid-row:1;height:clamp(230px,58vw,290px)}
+  .hero .wrap>div:first-child{grid-row:2}
+  .fan>div{top:16px;left:50%;width:clamp(138px,42vw,175px)}
+  .fan>div:nth-child(1){transform:translateX(calc(-50% - clamp(44px,14vw,60px))) rotate(-8deg)}
+  .fan>div:nth-child(2){top:8px;transform:translateX(-50%)}
+  .fan>div:nth-child(3){transform:translateX(calc(-50% + clamp(44px,14vw,60px))) rotate(8deg)}
+}
 .hero small{display:block;font-size:.5em;font-family:Mukta,sans-serif}.hero a.gold{display:inline-block;text-decoration:none}.seo{max-width:1060px;line-height:1.75}.seo a{color:var(--brand)}
 .seo-intro{max-width:820px;margin:12px auto 34px}
 .seo-intro h2{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.3}
