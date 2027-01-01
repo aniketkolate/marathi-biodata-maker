@@ -15,7 +15,8 @@ export default function App() {
   const [status, setStatus] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [viewing, setViewing] = useState(null);
-  const [scrollRequest, setScrollRequest] = useState(0);
+  const [selectionAnimation, setSelectionAnimation] = useState(0);
+  const scrollAfterSelection = useRef(false);
   const templateDialog = useRef(null);
   const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
   const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
@@ -36,15 +37,16 @@ export default function App() {
       window.scrollTo(0, scrollY);
     };
   }, [viewing]);
-  useEffect(() => {
-    if (scrollRequest === 0) return;
-    const frame = requestAnimationFrame(() => go('fill-details'));
-    return () => cancelAnimationFrame(frame);
-  }, [scrollRequest]);
   const selectTemplate = (selected) => {
+    scrollAfterSelection.current = true;
     set({ template: selected.id });
     setViewing(null);
-    setScrollRequest(request => request + 1);
+    setSelectionAnimation(animation => animation + 1);
+  };
+  const finishSelectionAnimation = () => {
+    if (!scrollAfterSelection.current) return;
+    scrollAfterSelection.current = false;
+    requestAnimationFrame(() => go('fill-details'));
   };
   const download = async (type) => {
     setStatus(t('तयार होत आहे…'));
@@ -66,12 +68,21 @@ export default function App() {
         </div>
         <div className="gallery">{TEMPLATES.map(d => (
           <article className={`template-card${d.id === template.id ? ' is-selected' : ''}`} key={d.id}>
-            <button type="button" className="template-thumb template-select" aria-pressed={d.id === template.id}
-              aria-label={t(d.id === template.id ? 'निवडलेले' : 'निवडा')} disabled={d.id === template.id}
-              onClick={() => selectTemplate(d)}>
-              <Preview data={demo} template={d} />
-              {d.id === template.id && <span className="selected-label">{t('निवडलेले')}</span>}
-            </button>
+            <div className="template-thumb">
+              <button type="button" className="template-select" aria-pressed={d.id === template.id}
+                aria-label={t(d.id === template.id ? 'निवडलेले' : 'निवडा')} disabled={d.id === template.id}
+                onClick={() => selectTemplate(d)}>
+                <Preview data={demo} template={d} />
+              </button>
+              {d.id === template.id && (
+                <div className="selected-overlay" aria-hidden="true">
+                  <svg className="selected-tick" viewBox="0 0 24 24">
+                    <path key={selectionAnimation} d="m4 12.5 5.5 5.5L20 6" onAnimationEnd={finishSelectionAnimation} />
+                  </svg>
+                  <span className="selected-label">{t('निवडलेले')}</span>
+                </div>
+              )}
+            </div>
             <div className="template-actions">
               <button type="button" className="view-template" aria-label={t('पाहा')} onClick={() => setViewing(d)}>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s2.9-5 8-5 8 5 8 5-2.9 5-8 5-8-5-8-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
