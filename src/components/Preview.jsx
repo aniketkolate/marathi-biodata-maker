@@ -56,7 +56,7 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
                 {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
               </div>
               {data.sections.map(s => {
-                const filled = s.fields.filter(f => f.value.trim());
+                const filled = s.fields.filter(f => !f.hidden && f.value.trim());
                 return filled.length > 0 && (
                 <section key={s.id} className={s.id}><h3>{s.mr}</h3>
                   <dl>{filled.map(f => <div key={f.id}><dt>{f.mr}</dt><dd>{marathiSampleValue(f)}</dd></div>)}</dl>

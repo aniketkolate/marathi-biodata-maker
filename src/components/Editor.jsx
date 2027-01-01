@@ -8,7 +8,7 @@ export default function Editor({ data, set, editFields }) {
   const [error, setError] = useState('');
   const s = data.sections[step];
   const key = 'mr';
-  const all = data.sections.flatMap(x => x.fields);
+  const all = data.sections.flatMap(x => x.fields).filter(f => !f.hidden);
   const done = Math.round(100 * all.filter(f => f.value.trim()).length / (all.length || 1));
   const move = (i) => editFields(s.id, l => { const n = [...l]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n; });
   const onPhoto = async (e, name = 'photo', max, type) => {
@@ -59,12 +59,13 @@ export default function Editor({ data, set, editFields }) {
         {s.fields.map((f, i) => {
           const patch = (p) => editFields(s.id, l => l.map(x => x.id === f.id ? { ...x, ...p } : x));
           return (
-            <div className="field" key={f.id}>
+            <div className={`field${f.hidden ? ' is-hidden' : ''}`} key={f.id}>
               <div className="field-head">
                 <input className="name" aria-label="रकान्याचे नाव" value={f[key]} onChange={e => patch({ [key]: e.target.value })} />
                 <div className="field-actions">
                   {i > 0 && <button aria-label="वर हलवा" title="वर हलवा" onClick={() => move(i)}>↑</button>}
-                  <button aria-label="काढा" title="काढा" onClick={() => editFields(s.id, l => l.filter(x => x.id !== f.id))}>✕</button>
+                  <button type="button" aria-label={`${t(f.hidden ? 'दाखवा' : 'लपवा')} ${f[key]}`} title={t(f.hidden ? 'दाखवा' : 'लपवा')}
+                    aria-pressed={!!f.hidden} onClick={() => patch({ hidden: !f.hidden })}>{t(f.hidden ? 'दाखवा' : 'लपवा')}</button>
                 </div>
               </div>
               <input className="field-value" aria-label={f[key]} placeholder={marathiSample(f)} value={marathiSampleValue(f)} onChange={e => patch({ value: e.target.value })} />
@@ -73,7 +74,7 @@ export default function Editor({ data, set, editFields }) {
         })}
       </div>
       <div className="steps">
-        <button onClick={() => editFields(s.id, l => [...l, { id: crypto.randomUUID(), mr: 'नवीन रकाना', en: 'New field', value: '' }])}>{t('+ रकाना जोडा')}</button>
+        <button onClick={() => editFields(s.id, l => [...l, { id: crypto.randomUUID(), mr: 'नवीन रकाना', en: 'New field', value: '', hidden: false }])}>{t('+ रकाना जोडा')}</button>
         {step > 0 && <button onClick={() => setStep(step - 1)}>{t('मागे')}</button>}
         {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1].mr}</button>}
       </div>
