@@ -66,20 +66,16 @@ export default function App() {
         </div>
         <div className="gallery">{TEMPLATES.map(d => (
           <article className={`template-card${d.id === template.id ? ' is-selected' : ''}`} key={d.id}>
-            <div className="template-thumb" inert=""><Preview data={demo} template={d} /></div>
-            <div className="template-card-info">
-              <h3>{t(d.name)}</h3>
+            <button type="button" className="template-thumb template-select" aria-pressed={d.id === template.id}
+              aria-label={t(d.id === template.id ? 'निवडलेले' : 'निवडा')} disabled={d.id === template.id}
+              onClick={() => selectTemplate(d)}>
+              <Preview data={demo} template={d} />
               {d.id === template.id && <span className="selected-label">{t('निवडलेले')}</span>}
-            </div>
+            </button>
             <div className="template-actions">
-              <button type="button" className="view-template" aria-label={`${t('पाहा')}: ${t(d.name)}`} onClick={() => setViewing(d)}>
+              <button type="button" className="view-template" aria-label={t('पाहा')} onClick={() => setViewing(d)}>
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s2.9-5 8-5 8 5 8 5-2.9 5-8 5-8-5-8-5Z"/><circle cx="10" cy="10" r="2.2"/></svg>
                 <span>{t('पाहा')}</span>
-              </button>
-              <button type="button" className="select-template" aria-pressed={d.id === template.id}
-                aria-label={`${t(d.id === template.id ? 'निवडलेले' : 'निवडा')}: ${t(d.name)}`} onClick={() => selectTemplate(d)}>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>
-                <span>{t(d.id === template.id ? 'निवडलेले' : 'निवडा')}</span>
               </button>
             </div>
           </article>))}</div>
