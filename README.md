@@ -20,9 +20,8 @@ Create professional, traditional, and modern Marathi marriage biodata online for
 
 ## 🖼️ Preview
 
-> *Add a screenshot or GIF of your app here to increase engagement and click-throughs.*
+![Uploading 00-social-preview.png…]()
 
-![Free Marathi Biodata Maker Preview](./public/preview.png)
 
 ---
 
