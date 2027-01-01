@@ -15,6 +15,7 @@ export default function App() {
   const [status, setStatus] = useState('');
   const [confirming, setConfirming] = useState(false);
   const [viewing, setViewing] = useState(null);
+  const [scrollRequest, setScrollRequest] = useState(0);
   const templateDialog = useRef(null);
   const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
   const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
@@ -35,9 +36,15 @@ export default function App() {
       window.scrollTo(0, scrollY);
     };
   }, [viewing]);
+  useEffect(() => {
+    if (scrollRequest === 0) return;
+    const frame = requestAnimationFrame(() => go('fill-details'));
+    return () => cancelAnimationFrame(frame);
+  }, [scrollRequest]);
   const selectTemplate = (selected) => {
     set({ template: selected.id });
     setViewing(null);
+    setScrollRequest(request => request + 1);
   };
   const download = async (type) => {
     setStatus(t('तयार होत आहे…'));
@@ -46,7 +53,7 @@ export default function App() {
   };
   return (
     <>
-      {createPortal(['suvarna', 'paithani', 'raat'].map(id =>
+      {createPortal(['suvarna', 'shahi', 'raat'].map(id =>
         <div key={id}><Preview data={demo} template={TEMPLATES.find(t => t.id === id)} /></div>), document.getElementById('fan'))}
       <section id="make" className="wrap">
         <div className="template-heading">
@@ -91,7 +98,7 @@ export default function App() {
             </div>
           </>}
         </dialog>
-        <div className="workspace-heading">
+        <div id="fill-details" className="workspace-heading">
           <div><p className="template-eyebrow">{t('तुमच्या खास दिवसासाठी')}</p><h2>{t('तुमची माहिती भरा')}</h2></div>
           <p>{t('माहिती तुमच्याच डिव्हाइसवर राहते.')}</p>
         </div>

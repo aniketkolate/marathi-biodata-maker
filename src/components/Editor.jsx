@@ -7,7 +7,7 @@ export default function Editor({ data, set, editFields }) {
   const [step, setStep] = useState(0);
   const [error, setError] = useState('');
   const s = data.sections[step];
-  const key = 'mr';
+  const key = 'en';
   const all = data.sections.flatMap(x => x.fields);
   const done = Math.round(100 * all.filter(f => f.value.trim()).length / (all.length || 1));
   const move = (i) => editFields(s.id, l => { const n = [...l]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n; });
@@ -24,7 +24,7 @@ export default function Editor({ data, set, editFields }) {
   return (
     <div className="card editor">
       <div className="editor-heading">
-        <div><p className="section-kicker">{t('बायोडाटा तयार करा')}</p><h3>{s.mr}</h3><p>{t('माहिती भरा आणि बदल लगेच पाहा.')}</p></div>
+        <div><p className="section-kicker">{t('बायोडाटा तयार करा')}</p><h3>{s.en}</h3><p>{t('माहिती भरा आणि बदल लगेच पाहा.')}</p></div>
         <span className="step-count">{step + 1} / {data.sections.length}</span>
       </div>
       <div className="meter">
@@ -32,7 +32,7 @@ export default function Editor({ data, set, editFields }) {
         <progress max="100" value={done} />
       </div>
       <div className="tabs">{data.sections.map((x, i) => <button key={x.id} aria-pressed={i === step} onClick={() => setStep(i)}>
-        <span className="tab-number">0{i + 1}</span><span>{x.mr}</span>
+        <span className="tab-number">0{i + 1}</span><span>{x.en}</span>
       </button>)}</div>
       {step === 0 && (
         <div className="extras">
@@ -75,7 +75,7 @@ export default function Editor({ data, set, editFields }) {
       <div className="steps">
         <button onClick={() => editFields(s.id, l => [...l, { id: crypto.randomUUID(), mr: 'नवीन रकाना', en: 'New field', value: '' }])}>{t('+ रकाना जोडा')}</button>
         {step > 0 && <button onClick={() => setStep(step - 1)}>{t('मागे')}</button>}
-        {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1].mr}</button>}
+        {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1].en}</button>}
       </div>
     </div>
   );

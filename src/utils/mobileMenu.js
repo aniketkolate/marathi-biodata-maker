@@ -1,8 +1,7 @@
 export function initMobileMenu() {
   const header = document.querySelector('.site-header');
   const nav = header?.querySelector('nav');
-  const language = header?.querySelector('.lang-switch');
-  if (!header || !nav || !language) throw new Error('Mobile menu requires a site header, navigation, and language switch.');
+  if (!header || !nav) throw new Error('Mobile menu requires a site header and navigation.');
 
   const menu = document.createElement('div');
   menu.className = 'mobile-menu';
@@ -12,8 +11,7 @@ export function initMobileMenu() {
   heading.className = 'mobile-menu-heading';
   const title = document.createElement('span');
   title.dataset.en = 'Marathi Biodata';
-  title.dataset.mr = 'मराठी बायोडाटा';
-  title.textContent = document.documentElement.lang === 'en' ? 'Marathi Biodata' : 'मराठी बायोडाटा';
+  title.textContent = 'Marathi Biodata';
   const close = document.createElement('button');
   close.className = 'mobile-menu-close';
   close.type = 'button';
@@ -31,9 +29,9 @@ export function initMobileMenu() {
     toggle.append(document.createElement('span'));
   }
 
-  header.insertBefore(toggle, language);
+  header.insertBefore(toggle, nav);
   header.insertBefore(menu, nav);
-  menu.append(heading, language, nav);
+  menu.append(heading, nav);
 
   const mobileViewport = matchMedia('(max-width: 860px)');
   let isOpen = false;
@@ -45,8 +43,8 @@ export function initMobileMenu() {
     toggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('mobile-menu-open');
     syncAccessibleState();
-    toggle.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Open menu' : 'मेनू उघडा');
-    close.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'मेनू बंद करा');
+    toggle.setAttribute('aria-label', 'Open menu');
+    close.setAttribute('aria-label', 'Close menu');
     if (restoreFocus) toggle.focus();
   };
   const openMenu = () => {
@@ -55,8 +53,8 @@ export function initMobileMenu() {
     toggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('mobile-menu-open');
     syncAccessibleState();
-    toggle.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'मेनू बंद करा');
-    close.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'मेनू बंद करा');
+    toggle.setAttribute('aria-label', 'Close menu');
+    close.setAttribute('aria-label', 'Close menu');
     close.focus();
   };
 
@@ -90,15 +88,5 @@ export function initMobileMenu() {
   mobileViewport.addEventListener('change', () => {
     closeMenu(false);
     syncAccessibleState();
-  });
-  document.querySelectorAll('[data-lang]').forEach((button) => {
-    button.addEventListener('click', () => {
-      requestAnimationFrame(() => {
-        toggle.setAttribute('aria-label', document.documentElement.lang === 'en'
-          ? (isOpen ? 'Close menu' : 'Open menu')
-          : (isOpen ? 'मेनू बंद करा' : 'मेनू उघडा'));
-        close.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close menu' : 'मेनू बंद करा');
-      });
-    });
   });
 }

@@ -1,9 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import '@fontsource/mukta/400.css';
 import '@fontsource/mukta/700.css';
-import './styles/app.css';
-import './styles/templates.css';
-import './styles/header.css';
 import App from './App';
 import { initMobileMenu } from './utils/mobileMenu';
 import { initLanguage } from './i18n';

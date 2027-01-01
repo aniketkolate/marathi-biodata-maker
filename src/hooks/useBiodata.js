@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { SECTIONS, MANTRAS } from '../data/fields';
 const KEY = 'marathi-biodata-v1';
-export const fresh = () => ({ sections: structuredClone(SECTIONS), template: 'paithani',
-  mantra: MANTRAS[0], title: 'परिचय पत्र', photo: '', emblem: '', bg: '', shape: 'square' });
+export const fresh = () => ({ sections: structuredClone(SECTIONS), template: 'suvarna',
+  mantra: '', title: 'Marriage Biodata', photo: '', emblem: '', bg: '', shape: 'square' });
 export const withSample = (d) => ({ ...d, sections: d.sections.map(s => ({ ...s, fields: s.fields.map(x => ({ ...x, value: x.value || x.sample || '' })) })) });
 export function useBiodata() {
   const [data, setData] = useState(() => {

@@ -56,8 +56,8 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
               {data.sections.map(s => {
                 const filled = s.fields.filter(f => f.value.trim());
                 return filled.length > 0 && (
-                <section key={s.id} className={s.id}><h3>{s.mr}</h3>
-                  <dl>{filled.map(f => <div key={f.id}><dt>{f.mr}</dt><dd>{f.value}</dd></div>)}</dl>
+                <section key={s.id} className={s.id}><h3>{s.en}</h3>
+                  <dl>{filled.map(f => <div key={f.id}><dt>{f.en}</dt><dd>{f.value}</dd></div>)}</dl>
                   </section>
                 );
               })}

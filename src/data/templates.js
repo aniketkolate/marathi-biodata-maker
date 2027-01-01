@@ -19,7 +19,7 @@ export const TEMPLATES = [
   t('nisha','निशिगंध','#101a2e','#f4ecd8','#e8bd5a','art bot','lotus'), 
   t('phulora','फुलोरा','#fffaf5','#3d1526','#c2185b','thin art','floral'), t('rangoli','रांगोळी','#fff8e8','#3a1d08','#a63d0a','double art','rangoli'),
   t('gulab','गुलाब','#fff1f1','#3b0d14','#a3122a','round art','floral'),
-  t('paithani','पैठणी','#fff8ec','#33152b','#7a1457','zari toran'), t('shahi','शाही','#fbefd2','#3b1f0b','#8f1414','double corners'),
+  t('shahi','शाही','#fbefd2','#3b1f0b','#8f1414','double corners'),
   t('haldi','हळदी-कुंकू','#fff3b8','#43230a','#b3261e','dashed toran'),
   t('raat','राजेशाही','#2a0f2e','#fdf0d5','#f0c05a','zari corners'), 
   t('sadha','साधा','#ffffff','#111111','#374151','none'),
