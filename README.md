@@ -4,6 +4,8 @@ Create professional, traditional, and modern Marathi marriage biodata online for
 
 👉 **Live Demo:** [Free Marathi Biodata Maker](https://freemarathibiodatamaker.in/)
 
+![Free Marathi Biodata Maker](screenshots/00-social-preview.png)
+
 ---
 
 ## ✨ Features
@@ -20,8 +22,14 @@ Create professional, traditional, and modern Marathi marriage biodata online for
 
 ## 🖼️ Preview
 
-![Uploading 00-social-preview.png…]()
+### Templates
+![Biodata templates](screenshots/02-templates.png)
 
+### Form and Live Preview
+![Form with live preview](screenshots/03-form-live-preview.png)
+
+### Guide
+![Biodata guide](screenshots/04-guide.png)
 
 ---
 
@@ -38,24 +46,25 @@ Create professional, traditional, and modern Marathi marriage biodata online for
 ## 🛠️ Tech Stack
 
 - **Frontend:** React, JavaScript (ES6+), HTML5, CSS3
-- **Styling:** Tailwind CSS *(update if you use another library)*
+- **Styling:** Tailwind CSS
 - **Deployment:** Vercel
 
 ---
 
 ## 📦 Local Development
 
-If you want to run this project locally:
+To run this project locally:
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/](https://github.com/)[your-username]/[your-repo-name].git
+git clone https://github.com/aniketkolate/marathi-biodata-maker.git
 
-# 2. Navigate to the project directory
-cd [your-repo-name]
+# 2. Go to the project directory
+cd marathi-biodata-maker
 
 # 3. Install dependencies
 npm install
 
 # 4. Start the development server
 npm run dev
+```
