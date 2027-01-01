@@ -13,6 +13,7 @@ const consonants = {
   s: 'स', h: 'ह', L: 'ळ', q: 'क़', x: 'क्ष', M: 'ं', H: 'ः', z: 'ज',
 };
 const tokens = [...Object.keys(vowels), ...Object.keys(consonants)].sort((a, b) => b.length - a.length);
+const marathiDigits = '०१२३४५६७८९';
 
 const normalizeRomanInput = (value) => value
   .replace(/(^|[\s([{])([A-Z])(?=[a-z]|$)/g, (_, boundary, letter) => boundary + letter.toLowerCase())
@@ -34,7 +35,8 @@ export function transliterateMarathi(value) {
   for (let index = 0; index < raw.length;) {
     const token = tokens.find(candidate => raw.startsWith(candidate, index));
     if (!token) {
-      output += raw[index];
+      const character = raw[index];
+      output += /[0-9]/.test(character) ? marathiDigits[Number(character)] : character;
       hasPendingConsonant = false;
       index += 1;
       continue;

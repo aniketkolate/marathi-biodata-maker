@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { transliterateMarathi } from '../utils/transliterateMarathi';
 
-const toMarathi = (value) => /[a-z]/i.test(value) ? transliterateMarathi(value) : value;
+const toMarathi = (value) => /[a-z0-9]/i.test(value) ? transliterateMarathi(value) : value;
 
 const rawIndexAtOutputOffset = (raw, outputOffset) => {
   if (outputOffset <= 0) return 0;

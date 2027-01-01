@@ -7,7 +7,6 @@ import { TEMPLATES } from './data/templates';
 import { fresh, withSample, useBiodata } from './hooks/useBiodata';
 import { exportPage } from './utils/export';
 const demo = withSample(fresh());
-const INITIAL_DATA = JSON.stringify(fresh());
 const go = (id) => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 export default function App() {
   const { data, setData, set, editFields } = useBiodata();
@@ -22,7 +21,7 @@ export default function App() {
   const templateDialog = useRef(null);
   const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
   const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
-  const hasSessionChanges = JSON.stringify(data) !== INITIAL_DATA;
+  const hasSessionChanges = !empty;
   useEffect(() => {
     const timer = setTimeout(() => setPreviewData(data), 350);
     return () => clearTimeout(timer);
