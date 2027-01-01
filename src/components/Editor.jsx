@@ -2,6 +2,7 @@ import { useT } from '../i18n';
 import { useState } from 'react';
 import { MANTRAS, marathiSample, marathiSampleValue, marathiTitle } from '../data/fields';
 import { readPhoto } from '../utils/export';
+import TransliterationInput from './TransliterationInput';
 export default function Editor({ data, set, editFields }) {
   const { t } = useT();
   const [step, setStep] = useState(0);
@@ -39,7 +40,7 @@ export default function Editor({ data, set, editFields }) {
           <label className="photo">{data.photo ? <img src={data.photo} alt="निवडलेला फोटो" /> : <span>{t('+ फोटो जोडा')}</span>}
             <input type="file" accept="image/*" onChange={onPhoto} /></label>
           <div>
-            <label>{t('शीर्षक')}<input value={marathiTitle(data.title)} onChange={e => set({ title: e.target.value })} /></label>
+            <label>{t('शीर्षक')}<TransliterationInput value={marathiTitle(data.title)} onChange={title => set({ title })} /></label>
             <label>{t('मंत्र')}<select value={data.mantra} onChange={e => set({ mantra: e.target.value })}>
               {MANTRAS.map(m => <option key={m} value={m}>{m || t('काहीही नाही')}</option>)}</select></label>
             {data.photo && <button onClick={() => set({ photo: '' })}>{t('फोटो काढा')}</button>}
@@ -61,14 +62,14 @@ export default function Editor({ data, set, editFields }) {
           return (
             <div className={`field${f.hidden ? ' is-hidden' : ''}`} key={f.id}>
               <div className="field-head">
-                <input className="name" aria-label="रकान्याचे नाव" value={f[key]} onChange={e => patch({ [key]: e.target.value })} />
+                <TransliterationInput className="name" aria-label="रकान्याचे नाव" value={f[key]} onChange={value => patch({ [key]: value })} />
                 <div className="field-actions">
                   {i > 0 && <button aria-label="वर हलवा" title="वर हलवा" onClick={() => move(i)}>↑</button>}
                   <button type="button" aria-label={`${t(f.hidden ? 'दाखवा' : 'लपवा')} ${f[key]}`} title={t(f.hidden ? 'दाखवा' : 'लपवा')}
                     aria-pressed={!!f.hidden} onClick={() => patch({ hidden: !f.hidden })}>{t(f.hidden ? 'दाखवा' : 'लपवा')}</button>
                 </div>
               </div>
-              <input className="field-value" aria-label={f[key]} placeholder={marathiSample(f)} value={marathiSampleValue(f)} onChange={e => patch({ value: e.target.value })} />
+              <TransliterationInput className="field-value" aria-label={f[key]} placeholder={marathiSample(f)} value={marathiSampleValue(f)} onChange={value => patch({ value })} />
             </div>
           );
         })}
