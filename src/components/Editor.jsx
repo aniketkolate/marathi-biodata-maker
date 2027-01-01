@@ -1,13 +1,13 @@
 import { useT } from '../i18n';
 import { useState } from 'react';
-import { MANTRAS } from '../data/fields';
+import { MANTRAS, marathiSample, marathiSampleValue, marathiTitle } from '../data/fields';
 import { readPhoto } from '../utils/export';
 export default function Editor({ data, set, editFields }) {
   const { t } = useT();
   const [step, setStep] = useState(0);
   const [error, setError] = useState('');
   const s = data.sections[step];
-  const key = 'en';
+  const key = 'mr';
   const all = data.sections.flatMap(x => x.fields);
   const done = Math.round(100 * all.filter(f => f.value.trim()).length / (all.length || 1));
   const move = (i) => editFields(s.id, l => { const n = [...l]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n; });
@@ -24,7 +24,7 @@ export default function Editor({ data, set, editFields }) {
   return (
     <div className="card editor">
       <div className="editor-heading">
-        <div><p className="section-kicker">{t('बायोडाटा तयार करा')}</p><h3>{s.en}</h3><p>{t('माहिती भरा आणि बदल लगेच पाहा.')}</p></div>
+        <div><p className="section-kicker">{t('बायोडाटा तयार करा')}</p><h3>{s.mr}</h3><p>{t('माहिती भरा आणि बदल लगेच पाहा.')}</p></div>
         <span className="step-count">{step + 1} / {data.sections.length}</span>
       </div>
       <div className="meter">
@@ -32,14 +32,14 @@ export default function Editor({ data, set, editFields }) {
         <progress max="100" value={done} />
       </div>
       <div className="tabs">{data.sections.map((x, i) => <button key={x.id} aria-pressed={i === step} onClick={() => setStep(i)}>
-        <span className="tab-number">0{i + 1}</span><span>{x.en}</span>
+        <span className="tab-number">0{i + 1}</span><span>{x.mr}</span>
       </button>)}</div>
       {step === 0 && (
         <div className="extras">
           <label className="photo">{data.photo ? <img src={data.photo} alt="निवडलेला फोटो" /> : <span>{t('+ फोटो जोडा')}</span>}
             <input type="file" accept="image/*" onChange={onPhoto} /></label>
           <div>
-            <label>{t('शीर्षक')}<input value={data.title} onChange={e => set({ title: e.target.value })} /></label>
+            <label>{t('शीर्षक')}<input value={marathiTitle(data.title)} onChange={e => set({ title: e.target.value })} /></label>
             <label>{t('मंत्र')}<select value={data.mantra} onChange={e => set({ mantra: e.target.value })}>
               {MANTRAS.map(m => <option key={m} value={m}>{m || t('काहीही नाही')}</option>)}</select></label>
             {data.photo && <button onClick={() => set({ photo: '' })}>{t('फोटो काढा')}</button>}
@@ -67,7 +67,7 @@ export default function Editor({ data, set, editFields }) {
                   <button aria-label="काढा" title="काढा" onClick={() => editFields(s.id, l => l.filter(x => x.id !== f.id))}>✕</button>
                 </div>
               </div>
-              <input className="field-value" aria-label={f[key]} placeholder={f.sample} value={f.value} onChange={e => patch({ value: e.target.value })} />
+              <input className="field-value" aria-label={f[key]} placeholder={marathiSample(f)} value={marathiSampleValue(f)} onChange={e => patch({ value: e.target.value })} />
             </div>
           );
         })}
@@ -75,7 +75,7 @@ export default function Editor({ data, set, editFields }) {
       <div className="steps">
         <button onClick={() => editFields(s.id, l => [...l, { id: crypto.randomUUID(), mr: 'नवीन रकाना', en: 'New field', value: '' }])}>{t('+ रकाना जोडा')}</button>
         {step > 0 && <button onClick={() => setStep(step - 1)}>{t('मागे')}</button>}
-        {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1].en}</button>}
+        {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1].mr}</button>}
       </div>
     </div>
   );

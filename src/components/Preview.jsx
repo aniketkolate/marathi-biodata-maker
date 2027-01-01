@@ -1,5 +1,6 @@
 import { ART } from '../data/art';
-import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { marathiSampleValue, marathiTitle } from '../data/fields';
+import { forwardRef, useLayoutEffect, useRef, useState } from 'react';
 const Preview = forwardRef(function Preview({ data, template }, pageRef) {
   const wrap = useRef(null), body = useRef(null);
   const [zoom, setZoom] = useState(0.5);
@@ -10,7 +11,8 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
   const headerStyle = data.photo
     ? { '--portrait-top': `${portraitTop}px`, minHeight: `${Math.max(132, portraitTop + 112)}px` }
     : undefined;
-  useEffect(() => {
+  useLayoutEffect(() => {
+    setZoom(Math.min(1, wrap.current.clientWidth / 794));
     const ro = new ResizeObserver(([e]) => setZoom(Math.min(1, e.contentRect.width / 794)));
     ro.observe(wrap.current);
     document.fonts.ready.then(() => setLoaded(n => n + 1));
@@ -49,15 +51,15 @@ const Preview = forwardRef(function Preview({ data, template }, pageRef) {
                 <div className="biodata-heading">
                   {emblem && <img className="emblem" src={emblem} alt="" />}
                   {!template.printed && <p className="mantra">{data.mantra}</p>}
-                  <h2>{data.title}</h2>
+                  <h2>{marathiTitle(data.title)}</h2>
                 </div>
                 {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
               </div>
               {data.sections.map(s => {
                 const filled = s.fields.filter(f => f.value.trim());
                 return filled.length > 0 && (
-                <section key={s.id} className={s.id}><h3>{s.en}</h3>
-                  <dl>{filled.map(f => <div key={f.id}><dt>{f.en}</dt><dd>{f.value}</dd></div>)}</dl>
+                <section key={s.id} className={s.id}><h3>{s.mr}</h3>
+                  <dl>{filled.map(f => <div key={f.id}><dt>{f.mr}</dt><dd>{marathiSampleValue(f)}</dd></div>)}</dl>
                   </section>
                 );
               })}
