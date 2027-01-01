@@ -5,7 +5,7 @@
 .dashed::after{border:3px dashed var(--accent)}
 .round::after{border:3px solid var(--accent);border-radius:40px}
 .band::after{border-left:18px solid var(--accent)}
-.content{transform-origin:top center;line-height:1.5}
+.content{transform-origin:top center;line-height:1.5;font-family:'Tiro Devanagari Marathi',serif}
 .content h2,.mantra{text-align:center;color:var(--accent);margin:0}.mantra{font-weight:700}
 .content h2{font-size:1.8em;margin-bottom:12px}
 .content img.portrait{display:block;width:100px;height:100px;margin:0;object-fit:cover;border:4px double var(--accent);border-radius:8px;box-shadow:0 3px 10px #24121a30}

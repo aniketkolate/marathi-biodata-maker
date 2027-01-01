@@ -7,6 +7,7 @@ import { TEMPLATES } from './data/templates';
 import { fresh, withSample, useBiodata } from './hooks/useBiodata';
 import { exportPage } from './utils/export';
 const demo = withSample(fresh());
+const INITIAL_DATA = JSON.stringify(fresh());
 const go = (id) => document.getElementById(id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 export default function App() {
   const { data, setData, set, editFields } = useBiodata();
@@ -21,10 +22,34 @@ export default function App() {
   const templateDialog = useRef(null);
   const template = TEMPLATES.find(t => t.id === data.template) || TEMPLATES[0];
   const empty = !data.sections.some(s => s.fields.some(f => f.value.trim()));
+  const hasSessionChanges = JSON.stringify(data) !== INITIAL_DATA;
   useEffect(() => {
     const timer = setTimeout(() => setPreviewData(data), 350);
     return () => clearTimeout(timer);
   }, [data]);
+  useEffect(() => {
+    if (!hasSessionChanges) return;
+    const warnBeforeLeave = (event) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    const resetSession = () => {
+      const clean = fresh();
+      setData(clean);
+      setPreviewData(clean);
+    };
+    const resetRestoredPage = (event) => {
+      if (event.persisted) resetSession();
+    };
+    window.addEventListener('beforeunload', warnBeforeLeave);
+    window.addEventListener('pagehide', resetSession);
+    window.addEventListener('pageshow', resetRestoredPage);
+    return () => {
+      window.removeEventListener('beforeunload', warnBeforeLeave);
+      window.removeEventListener('pagehide', resetSession);
+      window.removeEventListener('pageshow', resetRestoredPage);
+    };
+  }, [hasSessionChanges, setData]);
   useEffect(() => {
     const dialog = templateDialog.current;
     if (!viewing || !dialog) return;
@@ -117,6 +142,7 @@ export default function App() {
         <div className="work">
           <div>
             <Editor data={data} set={set} editFields={editFields} />
+            {hasSessionChanges && <p className="preview-hint" role="status">{t('तुमची माहिती फक्त या सत्रासाठी जतन केली आहे. वेबसाइट सोडल्यावर ती पुसली जाईल.')}</p>}
             <div className="tools">
               <button onClick={() => setData(withSample)}>{t('नमुना भरा')}</button>
               <button onClick={() => { if (confirming) setData({ ...fresh(), template: data.template }); setConfirming(!confirming); }} onBlur={() => setConfirming(false)}>{confirming ? t('नक्की पुसायचे?') : t('सर्व पुसा')}</button>
