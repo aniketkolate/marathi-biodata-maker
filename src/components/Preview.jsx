@@ -1,5 +1,6 @@
 import { ART } from '../data/art';
 import { marathiTitle } from '../data/fields';
+import { resolveEmblem } from '../data/templates';
 import { forwardRef, memo, useLayoutEffect, useRef, useState } from 'react';
 const Preview = memo(forwardRef(function Preview({ data, template }, pageRef) {
   const wrap = useRef(null), body = useRef(null);
@@ -34,7 +35,7 @@ const Preview = memo(forwardRef(function Preview({ data, template }, pageRef) {
   });
   const style = { '--paper': template.paper, '--ink': template.ink, '--accent': template.accent, fontSize: 16, padding: template.pad };
   const bg = data.bg || template.bg;
-  const emblem = template.printed ? '' : data.emblem || template.emblem;
+  const emblem = resolveEmblem(data, template);
   return (
     <div ref={wrap} className="preview">
       <div style={{ width: 794 * zoom, height: 1123 * zoom, overflow: 'hidden' }}>

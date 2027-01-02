@@ -3,7 +3,7 @@ import { SECTIONS } from '../data/fields';
 const KEY = 'marathi-biodata-v1';
 try { localStorage.removeItem(KEY); } catch { /* storage unavailable */ }
 export const fresh = () => ({ sections: structuredClone(SECTIONS), template: 'suvarna',
-  mantra: '', title: 'परिचयपत्र', photo: '', emblem: '', bg: '', shape: 'square' });
+  mantra: '', title: 'परिचयपत्र', photo: '', emblem: null, bg: '', shape: 'square' });
 export const withSample = (d) => ({ ...d, sections: d.sections.map(s => ({ ...s, fields: s.fields.map(x => ({ ...x, value: x.value || x.sample || '' })) })) });
 export function useBiodata() {
   const [data, setData] = useState(fresh);

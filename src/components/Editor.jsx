@@ -1,26 +1,34 @@
 import { useT } from '../i18n';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { MANTRAS, marathiSample, marathiSampleValue, marathiTitle } from '../data/fields';
+import { resolveEmblem } from '../data/templates';
 import { readPhoto } from '../utils/export';
 import TransliterationInput from './TransliterationInput';
-export default function Editor({ data, set, editFields }) {
+import EmblemChooser from './EmblemChooser';
+export default function Editor({ data, set, editFields, template }) {
   const { t } = useT();
   const [step, setStep] = useState(0);
   const [error, setError] = useState('');
+  const photoInput = useRef(null);
+  const [emblemChooserOpen, setEmblemChooserOpen] = useState(false);
   const s = data.sections[step];
+  const emblem = resolveEmblem(data, template);
   const key = 'mr';
   const all = data.sections.flatMap(x => x.fields).filter(f => !f.hidden);
   const done = Math.round(100 * all.filter(f => f.value.trim()).length / (all.length || 1));
   const move = (i) => editFields(s.id, l => { const n = [...l]; [n[i - 1], n[i]] = [n[i], n[i - 1]]; return n; });
   const onPhoto = async (e, name = 'photo', max, type) => {
-    const file = e.target.files[0];
+    const input = e.currentTarget;
+    const file = input.files[0];
     if (!file) return;
+    input.value = '';
     try {
       const photo = await readPhoto(file, max, type);
       set(name === 'photo' ? { photo, shape: 'square' } : { [name]: photo });
       setError('');
+      return true;
     }
-    catch { setError('हा फोटो वाचता आला नाही. JPG किंवा PNG निवडा.'); }
+    catch { setError('हा फोटो वाचता आला नाही. JPG किंवा PNG निवडा.'); return false; }
   };
   return (
     <div className="card editor">
@@ -37,22 +45,51 @@ export default function Editor({ data, set, editFields }) {
       </button>)}</div>
       {step === 0 && (
         <div className="extras">
-          <label className="photo">{data.photo ? <img src={data.photo} alt="निवडलेला फोटो" /> : <span>{t('+ फोटो जोडा')}</span>}
-            <input type="file" accept="image/*" onChange={onPhoto} /></label>
-          <div>
-            <label>{t('शीर्षक')}<TransliterationInput value={marathiTitle(data.title)} onChange={title => set({ title })} /></label>
+          <div className="image-options">
+            <section className="image-option">
+              <h4>{t('वरती देवाचे चित्र / लोगो')}</h4>
+              <div className="image-dropzone emblem-dropzone">
+                {emblem
+                  ? <img src={emblem} alt={t('वरती देवाचे चित्र / लोगो')} />
+                  : <span className="image-empty">{t('+ चित्र जोडा')}</span>}
+                <div className="image-actions">
+                  <button type="button" className="image-change" onClick={() => { setError(''); setEmblemChooserOpen(true); }}>
+                    {emblem ? t('चित्र बदला') : t('+ चित्र जोडा')}
+                  </button>
+                  {emblem && <button type="button" className="image-remove" aria-label={t('वरती देवाचे चित्र / लोगो काढा')}
+                    title={t('वरती देवाचे चित्र / लोगो काढा')} onClick={() => set({ emblem: '' })}>{t('काढा')} <span aria-hidden="true">×</span></button>}
+                </div>
+              </div>
+            </section>
+            <section className="image-option">
+              <h4>{t('बायोडाटा फोटो')}</h4>
+              <div className="image-dropzone portrait-dropzone">
+                <input ref={photoInput} className="image-file" type="file" accept="image/*" aria-label={t('बायोडाटा फोटो')}
+                  onChange={onPhoto} />
+                {data.photo
+                  ? <img src={data.photo} alt={t('निवडलेला फोटो')} />
+                  : <span className="image-empty">{t('+ फोटो जोडा')}</span>}
+                <div className="image-actions">
+                  <button type="button" className="image-change" onClick={() => photoInput.current?.click()}>
+                    {data.photo ? t('फोटो बदला') : t('+ फोटो जोडा')}
+                  </button>
+                  {data.photo && <button type="button" className="image-remove" aria-label={t('फोटो काढा')}
+                    title={t('फोटो काढा')} onClick={() => set({ photo: '' })}>{t('काढा')} <span aria-hidden="true">×</span></button>}
+                </div>
+                {data.photo && <label className="shape-select">{t('फोटोचा आकार')}<select value={data.shape} onChange={e => set({ shape: e.target.value })}>
+                  <option value="square">{t('चौकोनी')}</option><option value="circle">{t('गोल')}</option></select></label>}
+              </div>
+            </section>
+          </div>
+          <div className="editor-settings">
             <label>{t('मंत्र')}<select value={data.mantra} onChange={e => set({ mantra: e.target.value })}>
               {MANTRAS.map(m => <option key={m} value={m}>{m || t('काहीही नाही')}</option>)}</select></label>
-            {data.photo && <button onClick={() => set({ photo: '' })}>{t('फोटो काढा')}</button>}
+            <label>{t('शीर्षक')}<TransliterationInput value={marathiTitle(data.title)} onChange={title => set({ title })} /></label>
           </div>
-          {data.photo && <label>{t('फोटोचा आकार')}<select value={data.shape} onChange={e => set({ shape: e.target.value })}>
-            <option value="square">{t('चौकोनी')}</option><option value="circle">{t('गोल')}</option></select></label>}
-          {[['emblem', t('वरती देवाचे चित्र / लोगो'), 500, 'image/png'], ['bg', t('स्वतःचे बॅकग्राउंड डिझाइन'), 1400, 'image/jpeg']].map(([name, text, max, type]) => (
-            <div className={`upload${name === 'emblem' ? ' upload-full' : ''}`} key={name}>
-              <label>{t(text)}<input type="file" accept="image/*" onChange={e => onPhoto(e, name, max, type)} /></label>
-              {data[name] && <button onClick={() => set({ [name]: '' })}>{t('काढा')}</button>}
-            </div>
-          ))}
+          <div className="background-upload">
+            <label>{t('स्वतःचे बॅकग्राउंड डिझाइन')}<input type="file" accept="image/*" onChange={e => onPhoto(e, 'bg', 1400, 'image/jpeg')} /></label>
+            {data.bg && <button type="button" onClick={() => set({ bg: '' })}>{t('काढा')}</button>}
+          </div>
           {error && <p role="alert">{t(error)}</p>}
         </div>
       )}
@@ -79,6 +116,9 @@ export default function Editor({ data, set, editFields }) {
         {step > 0 && <button onClick={() => setStep(step - 1)}>{t('मागे')}</button>}
         {step < data.sections.length - 1 && <button className="primary" onClick={() => setStep(step + 1)}>{t('पुढे')}: {data.sections[step + 1].mr}</button>}
       </div>
+      <EmblemChooser open={emblemChooserOpen} currentImage={emblem} error={error}
+        onClose={() => setEmblemChooserOpen(false)} onSelect={image => { set({ emblem: image }); setError(''); }}
+        onUpload={event => onPhoto(event, 'emblem', 500, 'image/png')} />
     </div>
   );
 }

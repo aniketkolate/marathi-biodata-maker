@@ -140,7 +140,7 @@ export default function App() {
         </div>
         <div className="work">
           <div>
-            <Editor data={data} set={set} editFields={editFields} />
+            <Editor data={data} set={set} editFields={editFields} template={template} />
             {hasSessionChanges && <p className="preview-hint" role="status">{t('तुमची माहिती फक्त या सत्रासाठी जतन केली आहे. वेबसाइट सोडल्यावर ती पुसली जाईल.')}</p>}
             <div className="tools">
               <button onClick={() => setData(withSample)}>{t('नमुना भरा')}</button>

@@ -11,6 +11,7 @@ import sonpatti from '../assets/bg/sonpatti.jpg';
 import lal_mahal from '../assets/bg/lal-mahal.jpg';
 import lal_ganesh from '../assets/bg/lal-ganesh.jpg';
 // Picture templates: bg is an A4 image, pad keeps text clear of its artwork
+export const DEFAULT_EMBLEM = ganesh;
 const p = (id, name, ink, accent, bg, pad, extra) => ({ id, name, paper: '#fffdf7', ink, accent, frame: 'classic', bg, pad, emblem: ganesh, ...extra });
 const t = (id, name, paper, ink, accent, frame, art) => ({ id, name, paper, ink, accent, frame, art });
 export const TEMPLATES = [
@@ -35,3 +36,8 @@ export const TEMPLATES = [
   t('phulora','फुलोरा','#fffaf5','#3d1526','#c2185b','thin art','floral'),
   t('sadha','साधा','#ffffff','#111111','#374151','none'),
 ];
+
+export const resolveEmblem = (data, template) => {
+  if (data.emblem !== null) return data.emblem;
+  return template.printed ? '' : template.emblem || '';
+};
