@@ -36,6 +36,50 @@ export default function Editor({ data, set, editFields, template }) {
         <div><p className="section-kicker">{t('बायोडाटा तयार करा')}</p><h3>{s.mr}</h3><p>{t('माहिती भरा आणि बदल लगेच पाहा.')}</p></div>
         <span className="step-count">{step + 1} / {data.sections.length}</span>
       </div>
+      <section className="shared-editor-options" aria-label={t('बायोडाटा इतर माहिती')}>
+        <div className="image-options">
+          <section className="image-option">
+            <h4>{t('वरती देवाचे चित्र / लोगो')}</h4>
+            <div className="image-dropzone emblem-dropzone">
+              {emblem
+                ? <img src={emblem} alt={t('वरती देवाचे चित्र / लोगो')} />
+                : <span className="image-empty">{t('+ चित्र जोडा')}</span>}
+              <div className="image-actions">
+                <button type="button" className="image-change" onClick={() => { setError(''); setEmblemChooserOpen(true); }}>
+                  {emblem ? t('चित्र बदला') : t('+ चित्र जोडा')}
+                </button>
+                {emblem && <button type="button" className="image-remove" aria-label={t('वरती देवाचे चित्र / लोगो काढा')}
+                  title={t('वरती देवाचे चित्र / लोगो काढा')} onClick={() => set({ emblem: '' })}>{t('काढा')} <span aria-hidden="true">×</span></button>}
+              </div>
+            </div>
+          </section>
+          <section className="image-option">
+            <h4>{t('बायोडाटा फोटो')}</h4>
+            <div className="image-dropzone portrait-dropzone">
+              <input ref={photoInput} className="image-file" type="file" accept="image/*" aria-label={t('बायोडाटा फोटो')}
+                onChange={onPhoto} />
+              {data.photo
+                ? <img src={data.photo} alt={t('निवडलेला फोटो')} />
+                : <span className="image-empty">{t('+ फोटो जोडा')}</span>}
+              <div className="image-actions">
+                <button type="button" className="image-change" onClick={() => photoInput.current?.click()}>
+                  {data.photo ? t('फोटो बदला') : t('+ फोटो जोडा')}
+                </button>
+                {data.photo && <button type="button" className="image-remove" aria-label={t('फोटो काढा')}
+                  title={t('फोटो काढा')} onClick={() => set({ photo: '' })}>{t('काढा')} <span aria-hidden="true">×</span></button>}
+              </div>
+              {data.photo && <label className="shape-select">{t('फोटोचा आकार')}<select value={data.shape} onChange={e => set({ shape: e.target.value })}>
+                <option value="square">{t('चौकोनी')}</option><option value="circle">{t('गोल')}</option></select></label>}
+            </div>
+          </section>
+        </div>
+        <div className="editor-settings">
+          <label>{t('मंत्र')}<select value={data.mantra} onChange={e => set({ mantra: e.target.value })}>
+            {MANTRAS.map(m => <option key={m} value={m}>{m || t('काहीही नाही')}</option>)}</select></label>
+          <label>{t('शीर्षक')}<TransliterationInput value={marathiTitle(data.title)} onChange={title => set({ title })} /></label>
+        </div>
+        {error && <p role="alert">{t(error)}</p>}
+      </section>
       <div className="meter">
         <div><span>{t('तुमचा बायोडाटा')} {done}% {t('पूर्ण')}</span><strong>{done}%</strong></div>
         <progress max="100" value={done} />
@@ -43,56 +87,6 @@ export default function Editor({ data, set, editFields, template }) {
       <div className="tabs">{data.sections.map((x, i) => <button key={x.id} aria-pressed={i === step} onClick={() => setStep(i)}>
         <span className="tab-number">0{i + 1}</span><span>{x.mr}</span>
       </button>)}</div>
-      {step === 0 && (
-        <div className="extras">
-          <div className="image-options">
-            <section className="image-option">
-              <h4>{t('वरती देवाचे चित्र / लोगो')}</h4>
-              <div className="image-dropzone emblem-dropzone">
-                {emblem
-                  ? <img src={emblem} alt={t('वरती देवाचे चित्र / लोगो')} />
-                  : <span className="image-empty">{t('+ चित्र जोडा')}</span>}
-                <div className="image-actions">
-                  <button type="button" className="image-change" onClick={() => { setError(''); setEmblemChooserOpen(true); }}>
-                    {emblem ? t('चित्र बदला') : t('+ चित्र जोडा')}
-                  </button>
-                  {emblem && <button type="button" className="image-remove" aria-label={t('वरती देवाचे चित्र / लोगो काढा')}
-                    title={t('वरती देवाचे चित्र / लोगो काढा')} onClick={() => set({ emblem: '' })}>{t('काढा')} <span aria-hidden="true">×</span></button>}
-                </div>
-              </div>
-            </section>
-            <section className="image-option">
-              <h4>{t('बायोडाटा फोटो')}</h4>
-              <div className="image-dropzone portrait-dropzone">
-                <input ref={photoInput} className="image-file" type="file" accept="image/*" aria-label={t('बायोडाटा फोटो')}
-                  onChange={onPhoto} />
-                {data.photo
-                  ? <img src={data.photo} alt={t('निवडलेला फोटो')} />
-                  : <span className="image-empty">{t('+ फोटो जोडा')}</span>}
-                <div className="image-actions">
-                  <button type="button" className="image-change" onClick={() => photoInput.current?.click()}>
-                    {data.photo ? t('फोटो बदला') : t('+ फोटो जोडा')}
-                  </button>
-                  {data.photo && <button type="button" className="image-remove" aria-label={t('फोटो काढा')}
-                    title={t('फोटो काढा')} onClick={() => set({ photo: '' })}>{t('काढा')} <span aria-hidden="true">×</span></button>}
-                </div>
-                {data.photo && <label className="shape-select">{t('फोटोचा आकार')}<select value={data.shape} onChange={e => set({ shape: e.target.value })}>
-                  <option value="square">{t('चौकोनी')}</option><option value="circle">{t('गोल')}</option></select></label>}
-              </div>
-            </section>
-          </div>
-          <div className="editor-settings">
-            <label>{t('मंत्र')}<select value={data.mantra} onChange={e => set({ mantra: e.target.value })}>
-              {MANTRAS.map(m => <option key={m} value={m}>{m || t('काहीही नाही')}</option>)}</select></label>
-            <label>{t('शीर्षक')}<TransliterationInput value={marathiTitle(data.title)} onChange={title => set({ title })} /></label>
-          </div>
-          <div className="background-upload">
-            <label>{t('स्वतःचे बॅकग्राउंड डिझाइन')}<input type="file" accept="image/*" onChange={e => onPhoto(e, 'bg', 1400, 'image/jpeg')} /></label>
-            {data.bg && <button type="button" onClick={() => set({ bg: '' })}>{t('काढा')}</button>}
-          </div>
-          {error && <p role="alert">{t(error)}</p>}
-        </div>
-      )}
       <div className="fields">
         {s.fields.map((f, i) => {
           const patch = (p) => editFields(s.id, l => l.map(x => x.id === f.id ? { ...x, ...p } : x));

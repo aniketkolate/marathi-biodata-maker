@@ -1,18 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n';
 import { DEFAULT_EMBLEM } from '../data/templates';
-
-const symbolImage = (symbol) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#fff9e9" stroke="#e8c987" stroke-width="3"/><text x="100" y="105" dominant-baseline="middle" text-anchor="middle" font-family="serif" font-size="78" fill="#a84e12">${symbol}</text></svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-};
+import ganeshaBlessing from '../assets/top-imgs/ganesha-blessing.png';
+import ganeshaGolden from '../assets/top-imgs/ganesha-golden-seated.png';
+import ganeshaLineArt from '../assets/top-imgs/ganesha-line-art.png';
+import dattatreya from '../assets/top-imgs/dattatreya.png';
+import vaishnavaSaint from '../assets/top-imgs/vaishnava-saint.png';
+import kalashSwastik from '../assets/top-imgs/kalash-swastik.png';
 
 const choices = [
   { id: 'ganesh', label: 'गणपती', category: 'deity', image: DEFAULT_EMBLEM },
-  { id: 'om', label: 'ॐ', category: 'symbol', image: symbolImage('ॐ') },
-  { id: 'shri', label: 'श्री', category: 'symbol', image: symbolImage('श्री') },
-  { id: 'swastik', label: 'स्वस्तिक', category: 'symbol', image: symbolImage('卐') },
-  { id: 'mangal', label: 'शुभचिन्ह', category: 'symbol', image: symbolImage('॥') },
+  { id: 'ganesha-blessing', label: 'गणपती आशीर्वाद', category: 'deity', image: ganeshaBlessing },
+  { id: 'ganesha-golden', label: 'सुवर्ण गणपती', category: 'deity', image: ganeshaGolden },
+  { id: 'ganesha-line-art', label: 'गणपती रेखाचित्र', category: 'deity', image: ganeshaLineArt },
+  { id: 'dattatreya', label: 'श्री दत्तात्रेय', category: 'deity', image: dattatreya },
+  { id: 'vaishnava-saint', label: 'संत प्रतिमा', category: 'deity', image: vaishnavaSaint },
+  { id: 'kalash-swastik', label: 'मंगल कलश', category: 'symbol', image: kalashSwastik },
 ];
 
 const categories = [
@@ -53,13 +56,8 @@ export default function EmblemChooser({ open, currentImage, error, onClose, onSe
           <button type="button" className="emblem-chooser-close" aria-label={t('बंद करा')} onClick={onClose}>×</button>
         </header>
 
-        <div className="emblem-chooser-upload">
-          <input ref={fileInput} className="emblem-chooser-file" type="file" accept="image/*"
-            aria-label={t('स्वतःचे चित्र अपलोड करा')} onChange={upload} />
-          <span className="emblem-upload-plus" aria-hidden="true">+</span>
-          <div><strong>{t('तुमचे चित्र येथे नाही?')}</strong><span>{t('स्वतःचे चित्र अपलोड करा')}</span></div>
-          <button type="button" onClick={() => fileInput.current?.click()}>{t('चित्र निवडा')}</button>
-        </div>
+        <input ref={fileInput} className="emblem-chooser-file" type="file" accept="image/*"
+          aria-label={t('स्वतःचे चित्र अपलोड करा')} onChange={upload} />
         {error && <p className="emblem-chooser-error" role="alert">{t(error)}</p>}
 
         <nav className="emblem-chooser-categories" aria-label={t('चित्र प्रकार')}>
@@ -68,13 +66,20 @@ export default function EmblemChooser({ open, currentImage, error, onClose, onSe
         </nav>
 
         <div className="emblem-chooser-grid">
+          <button type="button" className="emblem-choice emblem-upload-choice"
+            aria-label={t('स्वतःचे चित्र अपलोड करा')} onClick={() => fileInput.current?.click()}>
+            <span className="emblem-choice-image">
+              <span className="emblem-upload-symbol" aria-hidden="true">+</span>
+              <span className="emblem-upload-label">{t('चित्र निवडा')}</span>
+            </span>
+          </button>
           {visibleChoices.map(choice => (
             <button key={choice.id} type="button" className="emblem-choice"
-              aria-pressed={currentImage === choice.image} onClick={() => { onSelect(choice.image); onClose(); }}>
+              aria-label={t(choice.label)} aria-pressed={currentImage === choice.image}
+              onClick={() => { onSelect(choice.image); onClose(); }}>
               <span className="emblem-choice-image"><img src={choice.image} alt="" />
                 {currentImage === choice.image && <span className="emblem-choice-check" aria-hidden="true">✓</span>}
               </span>
-              <span className="emblem-choice-label">{t(choice.label)}</span>
             </button>
           ))}
         </div>

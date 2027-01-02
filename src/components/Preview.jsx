@@ -7,11 +7,6 @@ const Preview = memo(forwardRef(function Preview({ data, template }, pageRef) {
   const [zoom, setZoom] = useState(0.5);
   const [, setLoaded] = useState(0);
   const art = ART[template.art]?.(template.accent) || {};
-  const pageTop = Number.parseFloat(template.pad || '50px');
-  const portraitTop = 100 - pageTop;
-  const headerStyle = data.photo
-    ? { '--portrait-top': `${portraitTop}px`, minHeight: `${Math.max(132, portraitTop + 112)}px` }
-    : undefined;
   useLayoutEffect(() => {
     setZoom(Math.min(1, wrap.current.clientWidth / 794));
     const ro = new ResizeObserver(([e]) => setZoom(Math.min(1, e.contentRect.width / 794)));
@@ -47,14 +42,14 @@ const Preview = memo(forwardRef(function Preview({ data, template }, pageRef) {
             {art.bottom && <img className="bottom" src={art.bottom} alt="" />}
             {art.sides && ['l', 'r'].map(s => <img key={s} className={`side-art ${s}`} src={art.sides} alt="" />)}
             {art.corner && ['tl', 'tr', 'bl', 'br'].map(c => <img key={c} className={`corner ${c}`} src={art.corner} alt="" />)}
+            {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
             <div ref={body} className="content" onLoad={() => setLoaded(n => n + 1)}>
-              <div className={`biodata-header${data.photo ? ' has-photo' : ''}`} style={headerStyle}>
+              <div className="biodata-header">
                 <div className="biodata-heading">
                   {emblem && <img className="emblem" src={emblem} alt="" />}
                   {!template.printed && <p className="mantra">{data.mantra}</p>}
                   <h2>{marathiTitle(data.title)}</h2>
                 </div>
-                {data.photo && <img className={`portrait ${data.shape}`} src={data.photo} alt="" />}
               </div>
               {data.sections.map(s => {
                 const visible = s.fields.filter(f => !f.hidden);
