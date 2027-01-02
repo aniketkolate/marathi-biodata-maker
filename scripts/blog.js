@@ -1,7 +1,7 @@
 const post = (slug, h1, en, desc, summary, body, title = h1) => ({
   slug: `blog/${slug}`, h1, en, desc, title, post: true,
   wordCount: body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length,
-  body: `<p class="en-only">${summary}</p>${body}<p><a class="cta" href="/#make" data-en="Make your biodata free">मोफत बायोडाटा बनवा</a></p>`,
+  body: `<p class="en-only">${summary}</p>${body}<p><a class="cta" href="/marathi-biodata-maker-free/#make" data-en="Make your biodata free">मोफत बायोडाटा बनवा</a></p>`,
 });
 
 export const POSTS = [

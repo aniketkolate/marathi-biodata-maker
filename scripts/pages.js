@@ -51,4 +51,4 @@ appendFileSync('public/page.css', '.blog-intro{max-width:760px;margin:0 auto 20p
 const brandMark = readFileSync('src/assets/brand-mark.svg', 'utf8');
 writeFileSync('public/brand-mark.svg', brandMark);
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...PAGES.map(p => p.slug + '/')].map(s => `<url><loc>${SITE}/${s}</loc><lastmod>2026-12-31</lastmod><changefreq>${s === '' ? 'weekly' : 'monthly'}</changefreq><priority>${s === '' ? '1.0' : '0.8'}</priority></url>`).join('')}</urlset>`);
+writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['marathi-biodata-maker-free/', ...PAGES.map(p => p.slug + '/')].map(s => `<url><loc>${SITE}/${s}</loc><lastmod>2026-12-31</lastmod><changefreq>${s === 'marathi-biodata-maker-free/' ? 'weekly' : 'monthly'}</changefreq><priority>${s === 'marathi-biodata-maker-free/' ? '1.0' : '0.8'}</priority></url>`).join('')}</urlset>`);

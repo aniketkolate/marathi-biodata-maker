@@ -3,6 +3,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/marathi-biodata-maker-free/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/marathi-biodata-maker-free/", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
